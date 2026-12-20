@@ -294,7 +294,7 @@ def svg_with_image(size, rows):
     encoded = base64_png(rows, size)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
             f'viewBox="0 0 {size} {size}"><image href="data:image/png;base64,{encoded}" '
-            f'width="{size}" height="{size}"/></svg>\n')
+            f'width="{size}" height="{size}"/></svg>')
 
 
 def main():
