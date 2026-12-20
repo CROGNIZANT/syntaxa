@@ -57,7 +57,7 @@ class SupersededIcuTest {
         // the update does not touch.
         for (name in listOf(
             "libicudata.so.78", "libicui18n.so.78", "libicuuc.so.78",
-            "libz.so.1", "libssl.so.3", "libcrypto.so.3", "libpython3.14.so", "libc++_shared.so",
+            "libz.so.1", "libssl.so.4", "libcrypto.so.4", "libpython3.14.so", "libc++_shared.so",
         )) {
             File(libDir, name).apply { parentFile?.mkdirs() }.writeText("elf")
         }
@@ -88,12 +88,12 @@ class SupersededIcuTest {
      */
     @Test
     fun `the libraries of a major the APK replaced are removed and the rest stay`() {
-        shipping(*icu79, "libz.so.1", "libssl.so.3")
+        shipping(*icu79, "libz.so.1", "libssl.so.4")
 
         prune()
 
         assertEquals(
-            listOf("libc++_shared.so", "libcrypto.so.3", "libpython3.14.so", "libssl.so.3", "libz.so.1"),
+            listOf("libc++_shared.so", "libcrypto.so.4", "libpython3.14.so", "libssl.so.4", "libz.so.1"),
             onDisk(),
             "the prune did not remove exactly the three ICU 78 libraries",
         )
@@ -125,7 +125,7 @@ class SupersededIcuTest {
 
     @Test
     fun `an APK that carries no ICU removes nothing`() {
-        shipping("libz.so.1", "libssl.so.3")
+        shipping("libz.so.1", "libssl.so.4")
         val before = onDisk()
 
         prune()
@@ -207,7 +207,7 @@ class SupersededIcuTest {
             "libicuuc.so", "libicuuc.so.78.1", "libicuuc.so.78.bak", "libicuuc.a",
             "libicu-extra.so.78", "notes-libicuuc.so.78",
             // Other libraries with a major.
-            "libz.so.1", "libssl.so.3", "libz.so.0",
+            "libz.so.1", "libssl.so.4", "libz.so.0",
         )
 
         assertEquals(

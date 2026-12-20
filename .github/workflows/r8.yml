@@ -197,7 +197,7 @@ jobs:
       # checkPatchFingerprints or validateSigningRelease.
       - name: Run the release-only gates
         working-directory: android
-        run: ./gradlew :app:optimizeReleaseResources :app:lintVitalRelease -Pvscodroid.stubAssets=true
+        run: ./gradlew :app:optimizeReleaseResources :app:lintVitalRelease -Pvscode.stubAssets=true
 
       # Verify R8 keep rules against the generated seeds.txt and mapping.txt so
       # a stripped or renamed @JavascriptInterface method, manifest component,
