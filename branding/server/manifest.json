@@ -1,6 +1,6 @@
 {
-	"name": "VSCode",
-	"short_name": "VSCode",
+	"name": "syntaxa",
+	"short_name": "syntaxa",
 	"start_url": "/",
 	"lang": "en-US",
 	"display": "standalone",
