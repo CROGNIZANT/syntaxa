@@ -332,12 +332,12 @@ def wheelhouse(source, root):
                     '<h1>VSCode wheelhouse</h1>\n'
                     '<p>Prebuilt Android wheels mirrored for the Python VSCode bundles.\n'
                     'Not compiled here, cffi excepted; the manifest records where each one came from.</p>\n'
-                    f'    <a href="https://github.com/CROGNIZANT/vscode-phone/releases/download/fixture-wheels-3.14-1/{filename}#sha256={digest}">{filename}</a><br>'
+                    f'    <a href="https://github.com/CROGNIZANT/syntaxa/releases/download/fixture-wheels-3.14-1/{filename}#sha256={digest}">{filename}</a><br>'
                     '\n</body></html>\n'
                 )
                 observation["page_exact"] = page_text == expected_page
                 observation["page_has_exact_release_link"] = (
-                    f'https://github.com/CROGNIZANT/vscode-phone/releases/download/fixture-wheels-3.14-1/{filename}#sha256={digest}'
+                    f'https://github.com/CROGNIZANT/syntaxa/releases/download/fixture-wheels-3.14-1/{filename}#sha256={digest}'
                     in page_text)
         finally:
             os.chdir(before)

@@ -252,4 +252,4 @@ The site published from `docs/site` is not part of the app. It serves two typefa
 
 ---
 
-This file is provided for attribution purposes. For exact license texts, refer to the `LICENSE` files in each software's source repository. If you believe any attribution is missing or incorrect, please open an issue at https://github.com/CROGNIZANT/vscode-phone/issues.
+This file is provided for attribution purposes. For exact license texts, refer to the `LICENSE` files in each software's source repository. If you believe any attribution is missing or incorrect, please open an issue at https://github.com/CROGNIZANT/syntaxa/issues.

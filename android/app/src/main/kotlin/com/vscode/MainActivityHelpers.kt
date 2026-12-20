@@ -1200,13 +1200,37 @@ internal fun escapeHtml(s: String): String = s
  * #1e1e1e measures 4.19:1 on Monokai's #272822. Top-level for the reason
  * [escapeHtml] is.
  */
+private const val SYNTAXA_MARK_DATA =
+    "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFOklEQVR42u2dWWwNURjHL0VL0bRVsdQWSlIqBAmNB1sipI2ISPoglqKCRESCeKoHSyI3wYMi8UC1lgfxIJREQoglNMQaaZVaUyFi3zm+zz1Xbm/m3s7cOWfmm5nvn/xfuLN9v5lz5nznm9NQiMVisVgs1n8JIdqhORLuBD8NXAOuB1eAu3JUnA1+rWitj+C94HEcIb3B7yjv/ET6I5+KpeDuHDH1wT8ozOu9fCrGcvTUtfmp6jr3FWrb/FSFfcUe7ivMB7+DwuDH6wb3FWrb/FT1np8K4zvfieAbvUFN4zZfX7NjRmFu891VOMhtfo1wX+GgBr9a0FA4iG1+jaCjcNCCXytoKRyU4HcgducHB4CDgyznAciLWwxez4MsBwHICysHN8Xs7ASlXAfRNt8eANigk7zjHyXY4UNwEQ+yFAOQgS+XATaThi3jQZYiAPCjSSYDH59s2o53YoAHWcoAbLBxgPPgXgEdZJEAgHoOLuYO1z0AqG/g5QEbZJECENUhlZPVDg2y8ObZ7BcAqDvgoR4ZZGHzOR7P108AUO/ApcTb/Avg3vJ4vgOA+i0f7TSCbf4uHPvEHJM8gF82TqIOnEukzf8CXmhwXPIAjslApqrH4NEm7nydg6xm8JgExyYP4AA4A3zWxsl8Nbr7HBpk4XnnJYkBeQD75G87y9GvHVWB0x3qcDFlsq2tfsgLAKpift8NfMnmiV0B52vucDFpONdk30MewM64bbJEpPLLjlrkHIMONYCHW3jzIg8gbLBdLvg2weE/Qs2y+OpLHsCWBNv2BN8nEngcd1SKFD628wKAyiTb95GPvJt6Cy6xMfImD2BDG/voL9/13RA2gwU2807eBiD3Mwj8zOHgHwVnKkj8eR9AzIW0OBD4n+C1CtPe5AGstXAxheBXGoOPgKcqnvQhD2C1xQsaBX6j4YKugQdomHUjD2BFCjNZOgZZ8zVNe5IHUEEkn4+5nR2xufygAFhErHoBZ7P6BgnAPILlgtgZTw4KgDKiJeL4Oroe3N7vAOYQLxE/bjUB5zUAszxQLtgIHuFXACUeKRfESfcFfgQwU1OJ+C9NF74bnOEnANMVl4hj7n4TuFimknXI9KjZCwCmKBxk4Yois2OOP1ojhNexN4+XAUxU1ObfNcrdw7+N1JQ7ij5tlSJJZYQXABQrCP6RZLl7+L8izVlULCzL8SqAqzZO4gd4jTAxVyufBJ0QDKvjhE+Lc6PpgkkWXwkLhd5Jna/xyUW/AsDirfwUB0a6IaD2g7v4FUCV3ZQxbD8M/FIzhHvyOL4B8FkkKMC1kSJ4oRnCB/A6PwDAb41HaZitKhCRT4m8KMcAnARna/xMdTD4KQMwHuRsFDbz8RYgPPEjgFTbP0wfzAg5KBEp/mr2G4DoQh2NFnaMS/UOCbkgOO5A0XoZHW8DMADR1sId1dH3Z7cEx+8nrC8wQhuAAYgmg5TCyhARicgXNg2+AxA31xsFga+BE0LEJCKl8Q98CSDuicgNERWcW29B5yMR9QC8ILjQXjKtwABchNBTTvgwABch5IFvMQB3IfQA32QA7kLAT2jrGYC7EHIIQAguAAkhW0TqgxiAixBwWYXLLgHYEmL9g9AdfNGhoGO55WlwqXB4YVvqEHCVlwuaK0C2Ysqco50YQib4nOLAI9QyEbMGEis5hC7C3spfKFwVEtfOLuSIOgcBv9DEv6S6RChYHoEhRJZfO2Mi8J/A+wT/fUgtEHAhwrokRVurdFZ7sCIQ0sGnZNC/gw8Li/WsLDUQlmEij6PBYrFYLF36C1iEOSvqATSAAAAAAElFTkSuQmCC"
+
 internal fun loadingPageHtml(background: Int, message: String): String {
     val light = isLightColor(background)
+    val bodyText = if (light) "#616161" else "#aaa"
+    val heading = if (light) "#333" else "#eee"
     return """<html><head><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"></head>
-           <body style="background:${"#%06x".format(background and 0xFFFFFF)};color:${if (light) "#616161" else "#aaa"};font-family:sans-serif;
-           display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
-           <div style="text-align:center"><h2 style="color:${if (light) "#333" else "#ccc"};">VScode by Krishdev</h2>
-           <p>${escapeHtml(message)}</p></div></body></html>"""
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;padding:32px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+display:flex;align-items:center;justify-content:center}
+.card{width:100%;max-width:320px;padding:32px 24px;border-radius:20px;text-align:center;
+background:rgba(127,127,127,0.09);border:1px solid rgba(127,127,127,0.16);
+box-shadow:0 14px 44px rgba(0,0,0,0.16)}
+.mark{display:block;width:72px;height:72px;margin:0 auto 18px}
+.brand{margin:0;font-size:22px;font-weight:600;letter-spacing:0.14em}
+.status{margin:12px 0 0;font-size:13px;line-height:1.5;opacity:0.85}
+.track{margin:26px auto 0;width:100%;height:3px;border-radius:2px;overflow:hidden;
+background:rgba(127,127,127,0.22)}
+.bar{width:38%;height:100%;border-radius:2px;background:currentColor;
+animation:syntaxa-pan 1.5s ease-in-out infinite}
+@keyframes syntaxa-pan{0%{transform:translateX(-110%)}100%{transform:translateX(370%)}}
+</style>
+<body style="background:${"#%06x".format(background and 0xFFFFFF)};color:$bodyText;">
+<div class="card">
+<img class="mark" src="data:image/png;base64,$SYNTAXA_MARK_DATA" alt="" />
+<h1 class="brand" style="color:$heading;">syntaxa</h1>
+<p class="status">${escapeHtml(message)}</p>
+<div class="track"><div class="bar"></div></div>
+</div></body></html>"""
 }
 
 /**

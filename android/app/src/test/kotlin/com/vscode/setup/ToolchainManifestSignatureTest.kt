@@ -223,9 +223,9 @@ class ToolchainManifestSignatureTest {
     @Test
     fun `manifestSignatureUrlFor derives toolchains sha256 sig beside the zip`() {
         assertEquals(
-            "https://github.com/CROGNIZANT/vscode-phone/releases/download/v1.10.0/toolchains.sha256.sig",
+            "https://github.com/CROGNIZANT/syntaxa/releases/download/v1.10.0/toolchains.sha256.sig",
             manifestSignatureUrlFor(
-                "https://github.com/CROGNIZANT/vscode-phone/releases/download/v1.10.0/toolchain_ruby.zip"
+                "https://github.com/CROGNIZANT/syntaxa/releases/download/v1.10.0/toolchain_ruby.zip"
             ),
         )
     }

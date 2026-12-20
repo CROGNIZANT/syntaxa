@@ -72,7 +72,7 @@ def fetch(path: str) -> dict:
 
 
 def main() -> int:
-    slug = os.environ.get("GITHUB_REPOSITORY", "CROGNIZANT/vscode-phone")
+    slug = os.environ.get("GITHUB_REPOSITORY", "CROGNIZANT/syntaxa")
     try:
         data = live(fetch(slug), fetch(slug + "/releases/latest"))
     # HTTPException is an answer cut off partway, which is neither of the others.

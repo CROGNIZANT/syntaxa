@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">VScode by Krishdev</string>
-    <string name="notification_channel_name">VSCode Sunucusu</string>
+    <string name="app_name">syntaxa</string>
+    <string name="notification_channel_name">syntaxa Sunucusu</string>
     <string name="notification_channel_description">Yerel geliştirme sunucusunu çalışır durumda tutar</string>
-    <string name="notification_title">VSCode çalışıyor</string>
+    <string name="notification_title">syntaxa çalışıyor</string>
     <!-- The card the service puts up while first-run setup unpacks. Its own pair
          rather than the server's, because no server is running yet and the whole
          point of the hold is that the process survives a user who leaves. -->
-    <string name="notification_title_setup">VSCode kuruluyor</string>
+    <string name="notification_title_setup">syntaxa kuruluyor</string>
     <string name="notification_text_setup">Düzenleyici ve araçları ayıklanıyor. Bu işlem birkaç dakika sürer.</string>
     <string name="notification_text">Yerel geliştirme sunucusu etkin</string>
     <!-- There was a second line here, shown when the server was adopted rather
@@ -25,7 +25,7 @@
     <!-- Shown once the automatic restart budget is spent. Replaces the two
          strings above in the same notification, which then carries no Stop
          action because there is nothing left to stop. -->
-    <string name="notification_title_stopped">VSCode sunucusu durdu</string>
+    <string name="notification_title_stopped">syntaxa sunucusu durdu</string>
     <string name="notification_text_stopped">Sunucu art arda çöktü. Lütfen uygulamayı yeniden başlatın.</string>
     <string name="extracting_message">Temel dosyalar ayıklanıyor\u2026</string>
 
@@ -47,7 +47,7 @@
          this app's first line and ended where a cut-short copy of ours would. What the file held is kept as
          ~/.vscode/bashrc.before-repair and the sentence names it. A .bashrc a person edited is not replaced,
          so this is not said for one. The paths are written out as they are typed in the terminal. -->
-    <string name="setup_bashrc_replaced">~/.bashrc dosyanız yarım kalmıştı, bu yüzden VSCode yeni bir dosya yazdı. Eski metin ~/.vscode/bashrc.before-repair olarak kaydedildi.</string>
+    <string name="setup_bashrc_replaced">~/.bashrc dosyanız yarım kalmıştı, bu yüzden syntaxa yeni bir dosya yazdı. Eski metin ~/.vscode/bashrc.before-repair olarak kaydedildi.</string>
     <string name="error_server_start">Geliştirme sunucusu başlatılamadı</string>
     <string name="error_server_timeout">Sunucunun başlaması çok uzun sürdü</string>
 
@@ -75,7 +75,7 @@
          about to become reachable again, and a user who is not told which
          setting to look for has nothing to search on. -->
     <string name="heap_override_suspended">settings.json içindeki özel bellek sınırı, art arda gelen çökmelerden sonra kapatıldı. Başka bir değer denemek için vscode.server.heapCeilingMb ayarını değiştirin ve uygulamayı yeniden başlatın.</string>
-    <string name="notice_editor_away_from_home">Başka bir uygulama %1$d bağlantı noktasını kullandığı için ayarlarınız ve oturum açma bilgileriniz yüklenmedi. Bunlar güvende: o uygulamayı kapatın, Sunucuyu Durdur düğmesine dokunun (veya VSCode\'i bildiriminden durdurun) ve VSCode\'i yeniden açın.</string>
+    <string name="notice_editor_away_from_home">Başka bir uygulama %1$d bağlantı noktasını kullandığı için ayarlarınız ve oturum açma bilgileriniz yüklenmedi. Bunlar güvende: o uygulamayı kapatın, Sunucuyu Durdur düğmesine dokunun (veya syntaxa\'i bildiriminden durdurun) ve syntaxa\'i yeniden açın.</string>
     <!-- The figure is passed in rather than written here, and it is the
          SHORTFALL the refusal measured, not the size of the unpack: this asks
          the user to free it, and what they have to free is what the device is
@@ -168,11 +168,11 @@
     <string name="server_starting">Sunucu başlatılıyor…</string>
     <!-- Shown on the page, with the reload control, once the editor's renderer
          has died several times in a minute and the app stops reopening it. -->
-    <string name="error_renderer_crash_loop">Düzenleyici art arda birkaç kez beklenmedik biçimde kapandı, bu yüzden VSCode onu yeniden açmayı bıraktı. Dosyalarınıza ve sunucuya dokunulmadı. Önce başka uygulamaları kapatmak bu olasılığı azaltır.</string>
-    <string name="legal_disclaimer">VSCode, MIT lisanslı Code - OSS kaynak kodundan derlenmiştir.\nMicrosoft Corporation ile bağlantılı değildir ve onun tarafından onaylanmamıştır.\n\"Visual Studio Code\" ve \"VSCode\", Microsoft\'un ticari markalarıdır.\nMicrosoft Marketplace yerine Open VSX uzantı kayıt defterini kullanır.</string>
+    <string name="error_renderer_crash_loop">Düzenleyici art arda birkaç kez beklenmedik biçimde kapandı, bu yüzden syntaxa onu yeniden açmayı bıraktı. Dosyalarınıza ve sunucuya dokunulmadı. Önce başka uygulamaları kapatmak bu olasılığı azaltır.</string>
+    <string name="legal_disclaimer">syntaxa, MIT lisanslı Code - OSS kaynak kodundan derlenmiştir.\nMicrosoft Corporation ile bağlantılı değildir ve onun tarafından onaylanmamıştır.\n\"Visual Studio Code\" ve \"syntaxa\", Microsoft\'un ticari markalarıdır.\nMicrosoft Marketplace yerine Open VSX uzantı kayıt defterini kullanır.</string>
 
     <!-- About dialog -->
-    <string name="about_title">VSCode Hakkında</string>
+    <string name="about_title">syntaxa Hakkında</string>
     <string name="about_version_format">Sürüm %s</string>
     <string name="about_licenses">Lisanslar</string>
     <string name="licenses_title">Açık Kaynak Lisansları</string>
@@ -185,7 +185,7 @@
          dialog cannot hold a message and a list at once. `~/projects` is a path, written as the
          terminal writes it. -->
     <string name="trusted_folders_title">Güvenilen klasörler</string>
-    <string name="trusted_folders_note">Bir klasörü unutmak onu kapatmaz; VSCode onu bir sonraki açışınızda yeniden sorar.</string>
+    <string name="trusted_folders_note">Bir klasörü unutmak onu kapatmaz; syntaxa onu bir sonraki açışınızda yeniden sorar.</string>
     <string name="trusted_folders_none">Henüz hiçbir klasöre güvenmediniz. ~/projects klasörünün kendisi listelenmez: açıldığında, içindeki henüz güvenilmeyen klasörler sorulur.</string>
     <string name="trusted_folders_forget">Unut</string>
 
@@ -268,18 +268,18 @@
     <!-- Shown when a save could not be written out to the device folder. Names the
          consequence rather than the error: the user's next decision is whether to
          copy the file out before uninstalling, not which exception was thrown. -->
-    <string name="saf_write_back_failed">%1$s cihaz klasörüne ulaşmadı. Tek kopyası VSCode içinde.</string>
+    <string name="saf_write_back_failed">%1$s cihaz klasörüne ulaşmadı. Tek kopyası syntaxa içinde.</string>
     <!-- Shown when several saves could not be written out to the device folder: the first is
          named and the others counted, which is the quantity, so the user learns how many
          files exist only inside the app. -->
     <plurals name="saf_write_back_failed_many">
-        <item quantity="one">%1$s ve %2$d dosya daha cihaz klasörüne ulaşmadı. Tek kopyaları VSCode içinde.</item>
-        <item quantity="other">%1$s ve %2$d dosya daha cihaz klasörüne ulaşmadı. Tek kopyaları VSCode içinde.</item>
+        <item quantity="one">%1$s ve %2$d dosya daha cihaz klasörüne ulaşmadı. Tek kopyaları syntaxa içinde.</item>
+        <item quantity="other">%1$s ve %2$d dosya daha cihaz klasörüne ulaşmadı. Tek kopyaları syntaxa içinde.</item>
     </plurals>
     <!-- Told once per folder open when more directories exist than the watch cap lets VSCode
          watch: a save in an unwatched one is not seen, so it reaches the device folder only when
          the folder is opened again. -->
-    <string name="saf_watch_limit_reached">%1$s, VSCode\'in izleyebileceğinden daha fazla klasör içeriyor. Daha derindeki klasörlerde yapılan kayıtlar cihaz klasörüne ancak klasör yeniden açıldığında ulaşır.</string>
+    <string name="saf_watch_limit_reached">%1$s, syntaxa\'in izleyebileceğinden daha fazla klasör içeriyor. Daha derindeki klasörlerde yapılan kayıtlar cihaz klasörüne ancak klasör yeniden açıldığında ulaşır.</string>
     <!-- Told once per folder open when the rescan that follows lost file events could not read what
          the device folder holds, so some changes may be inside VSCode only until the folder is
          opened again. -->
@@ -369,7 +369,7 @@
     <!-- The widest of the three. A write-back drain outlives the folder switch that
          stopped it and can still be streaming out of the copy, so a restart is what
          makes the copy safe to remove rather than closing the folder. -->
-    <string name="saf_mirror_folder_this_session">Bu klasör bu oturumda açıktı. VSCode\'i yeniden başlatın, sonra kaldırın.</string>
+    <string name="saf_mirror_folder_this_session">Bu klasör bu oturumda açıktı. syntaxa\'i yeniden başlatın, sonra kaldırın.</string>
 
     <!-- Reasons a bridge call did not do what it was asked. These are returned to the
          page and rendered by the bundled extension's showErrorMessage, which is the
@@ -379,25 +379,25 @@
     <!-- The caller's session token did not match. Used by both the external-URL and
          the folder-removal calls; one string because it is one situation and one
          instruction. -->
-    <string name="bridge_stale_session">VSCode isteği kabul etmedi. Pencereyi yeniden yükleyip tekrar deneyin.</string>
+    <string name="bridge_stale_session">syntaxa isteği kabul etmedi. Pencereyi yeniden yükleyip tekrar deneyin.</string>
     <!-- Too many storage commands already outstanding. The four that walk the disk share
          one thread with a bounded queue, so this is a wait and not a fault, and it needs
          its own sentence: bridge_stale_session above tells the reader to reload the
          window, which does not drain that thread and costs them their editor state on the
          way to waiting exactly as long. Named by AndroidBridge.STORAGE_BUSY. -->
-    <string name="bridge_storage_busy">VSCode başka bir depolama isteğiyle meşgul. Birazdan yeniden deneyin.</string>
+    <string name="bridge_storage_busy">syntaxa başka bir depolama isteğiyle meşgul. Birazdan yeniden deneyin.</string>
     <!-- No Activity wired the removal callback, so nothing could have been removed.
          Distinct from a refusal with a reason: this is a mistake in the app rather
          than a state the user can act on, and saying "that folder is in use" would
          send them looking for a folder to close. -->
-    <string name="bridge_reclaim_unavailable">VSCode şu anda cihaz klasörü depolamasını yönetemiyor.</string>
+    <string name="bridge_reclaim_unavailable">syntaxa şu anda cihaz klasörü depolamasını yönetemiyor.</string>
     <!-- Nothing on the device claimed the link. The one refusal the user can act on. -->
-    <string name="open_url_no_handler">VSCode bunu açmadı. Bu cihazda o bağlantıyı açan bir uygulama yok.</string>
+    <string name="open_url_no_handler">syntaxa bunu açmadı. Bu cihazda o bağlantıyı açan bir uygulama yok.</string>
     <!-- Every other launch failure, with the class name of the exception substituted. The
          class name and never its message: ActivityNotFoundException quotes the whole
          Intent and FileUriExposedException quotes the file, so the message would hand
          the address back to the page that supplied it. -->
-    <string name="open_url_failed">VSCode bu bağlantıyı açamadı: %1$s</string>
+    <string name="open_url_failed">syntaxa bu bağlantıyı açamadı: %1$s</string>
 
     <!-- A folder copied out to the device that did not arrive whole. Counts entries
          rather than naming them, because the failure is usually folder-wide and forty
@@ -412,7 +412,7 @@
     <!-- The same folder stopped by the enumeration cap rather than by a refusal. Named
          separately because the cause is a limit this app chose, not the device saying
          no, and the user's next move is to copy the rest out by hand. -->
-    <string name="saf_upload_capped">%1$s tümüyle dışarı kopyalanamayacak kadar büyük. Geri kalanı VSCode içinde kaldı.</string>
+    <string name="saf_upload_capped">%1$s tümüyle dışarı kopyalanamayacak kadar büyük. Geri kalanı syntaxa içinde kaldı.</string>
     <!-- Files only the app's copy holds that an open keeps inside the app because it cannot
          tell them from a document deleted in the device folder: an earlier version may have
          lost its note of them, or the folder lists as empty, or its record cannot be read.
@@ -421,10 +421,10 @@
          the device, which saving again does not send. Saving a kept file again in the editor
          does send it. The string is for one file (%1$s the folder, %2$s the file); the plural
          is used for two or more and names the first of them (%3$s). -->
-    <string name="saf_file_kept_in_app">%1$s: %2$s cihaz klasöründe silinmiş olabileceği için yalnızca VSCode içinde kalıyor. Oraya göndermek için yeniden kaydedin.</string>
+    <string name="saf_file_kept_in_app">%1$s: %2$s cihaz klasöründe silinmiş olabileceği için yalnızca syntaxa içinde kalıyor. Oraya göndermek için yeniden kaydedin.</string>
     <plurals name="saf_files_kept_in_app">
-        <item quantity="one">%2$s: %1$d dosya, %3$s, cihaz klasöründe silinmiş olabileceği için yalnızca VSCode içinde kalıyor. Oraya göndermek için yeniden kaydedin.</item>
-        <item quantity="other">%2$s: %3$s dahil %1$d dosya, cihaz klasöründe silinmiş olabilecekleri için yalnızca VSCode içinde kalıyor. Oraya göndermek için bir dosyayı yeniden kaydedin.</item>
+        <item quantity="one">%2$s: %1$d dosya, %3$s, cihaz klasöründe silinmiş olabileceği için yalnızca syntaxa içinde kalıyor. Oraya göndermek için yeniden kaydedin.</item>
+        <item quantity="other">%2$s: %3$s dahil %1$d dosya, cihaz klasöründe silinmiş olabilecekleri için yalnızca syntaxa içinde kalıyor. Oraya göndermek için bir dosyayı yeniden kaydedin.</item>
     </plurals>
     <!-- Shown once when sending what a program changed while a device folder opened stopped
          partway. What was not sent is one of three things, and the sentence covers each: a
@@ -478,7 +478,7 @@
          updated, rather than because it is being installed for the first time.
          Distinct from extracting_message so that a user who did not expect a
          wait learns why there is one. -->
-    <string name="status_updating_app">VSCode güncelleniyor…</string>
+    <string name="status_updating_app">syntaxa güncelleniyor…</string>
 
     <!-- Opening a device folder. The sync can take a while on a large folder and
          the dialog is not cancellable, so it has to say what is happening.
@@ -576,7 +576,7 @@
     <!-- Shown once on the launch after a crash. The report is quoted into the
          message because the audience is developers, and truncated by the caller
          before it arrives. -->
-    <string name="crash_title">VSCode çöktü</string>
+    <string name="crash_title">syntaxa çöktü</string>
     <string name="crash_message">Uygulama önceki oturumda çöktü.\n\n%1$s</string>
     <string name="crash_dismiss">Kapat</string>
     <string name="crash_copy_report">Raporu Kopyala</string>
@@ -586,7 +586,7 @@
          quoted exactly as the palette lists it because the reader's next action
          is to type it, and it is the one part of this sentence a translator must
          leave in English. -->
-    <string name="storage_low_warning">Depolama alanı az (%1$s kullanılabilir). Komut Paleti\'nden \"VSCode: Manage Device Folder Storage\" komutunu çalıştırın.</string>
+    <string name="storage_low_warning">Depolama alanı az (%1$s kullanılabilir). Komut Paleti\'nden \"syntaxa: Manage Device Folder Storage\" komutunu çalıştırın.</string>
 
     <!-- An Android System WebView older than the one this app is tested against.
          Both versions are arguments: the installed one is read off the device and
@@ -598,7 +598,7 @@
          changes when it does, and passing it as a number invites a translator to
          treat "%2$s or newer" as a count to inflect. -->
     <string name="webview_below_minimum_title">Android System WebView güncel değil</string>
-    <string name="webview_below_minimum">Bu cihazdaki Android System WebView sürümü %1$s. VSCode için %2$s veya daha yeni bir sürüm gerekir: daha eski sürümlerde Markdown önizlemeleri ve sohbet gibi uzantı panelleri boş kalır. Android System WebView\'ı Play Store\'dan güncelleyin.</string>
+    <string name="webview_below_minimum">Bu cihazdaki Android System WebView sürümü %1$s. syntaxa için %2$s veya daha yeni bir sürüm gerekir: daha eski sürümlerde Markdown önizlemeleri ve sohbet gibi uzantı panelleri boş kalır. Android System WebView\'ı Play Store\'dan güncelleyin.</string>
     <string name="webview_update">Güncelle</string>
 
     <!-- The extra key row, all of it spoken rather than drawn.
@@ -738,5 +738,5 @@
          one English word survived inside an otherwise translated About dialog. -->
     <string name="about_version_unknown">bilinmiyor</string>
     <string name="saf_folder_unavailable">Bu cihaz klasörünün yerel kopyası artık kullanılamıyor. Klasörü cihazdan yeniden açın.</string>
-    <string name="saf_workspace_multiple_folders">Bu çalışma alanı birden fazla cihaz klasörünü kapsıyor. Aynı anda yalnızca bir cihaz klasörü eşitlenir; diğerlerindeki değişiklikler o klasörler doğrudan açılana kadar VSCode içinde kalır.</string>
+    <string name="saf_workspace_multiple_folders">Bu çalışma alanı birden fazla cihaz klasörünü kapsıyor. Aynı anda yalnızca bir cihaz klasörü eşitlenir; diğerlerindeki değişiklikler o klasörler doğrudan açılana kadar syntaxa içinde kalır.</string>
 </resources>

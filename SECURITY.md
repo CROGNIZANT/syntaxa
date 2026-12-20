@@ -17,7 +17,7 @@ We take security seriously. If you discover a security vulnerability in VSCode, 
 Please report it by email:
 
 - 📧 **Email**: https://github.com/CROGNIZANT
-- 🔒 **GitHub Security Advisories**: Private vulnerability reporting is also enabled on https://github.com/CROGNIZANT/vscode-phone, and you can send an email alongside a report filed there so we see it right away.
+- 🔒 **GitHub Security Advisories**: Private vulnerability reporting is also enabled on https://github.com/CROGNIZANT/syntaxa, and you can send an email alongside a report filed there so we see it right away.
 
 ### What to Include
 

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">VScode by Krishdev</string>
-    <string name="notification_channel_name">Serveur VSCode</string>
+    <string name="app_name">syntaxa</string>
+    <string name="notification_channel_name">Serveur syntaxa</string>
     <string name="notification_channel_description">Maintient le serveur de développement local actif</string>
-    <string name="notification_title">VSCode est en cours d\'exécution</string>
+    <string name="notification_title">syntaxa est en cours d\'exécution</string>
     <!-- The card the service puts up while first-run setup unpacks. Its own pair
          rather than the server's, because no server is running yet and the whole
          point of the hold is that the process survives a user who leaves. -->
-    <string name="notification_title_setup">Configuration de VSCode</string>
+    <string name="notification_title_setup">Configuration de syntaxa</string>
     <string name="notification_text_setup">Décompression de l\'éditeur et de ses outils. Cela prend quelques minutes.</string>
     <string name="notification_text">Serveur de développement local actif</string>
     <!-- There was a second line here, shown when the server was adopted rather
@@ -25,7 +25,7 @@
     <!-- Shown once the automatic restart budget is spent. Replaces the two
          strings above in the same notification, which then carries no Stop
          action because there is nothing left to stop. -->
-    <string name="notification_title_stopped">Serveur VSCode arrêté</string>
+    <string name="notification_title_stopped">Serveur syntaxa arrêté</string>
     <string name="notification_text_stopped">Le serveur a planté à plusieurs reprises. Veuillez redémarrer l\'application.</string>
     <string name="extracting_message">Extraction des fichiers de base\u2026</string>
 
@@ -47,7 +47,7 @@
          this app's first line and ended where a cut-short copy of ours would. What the file held is kept as
          ~/.vscode/bashrc.before-repair and the sentence names it. A .bashrc a person edited is not replaced,
          so this is not said for one. The paths are written out as they are typed in the terminal. -->
-    <string name="setup_bashrc_replaced">Votre fichier ~/.bashrc était incomplet, donc VSCode en a écrit un nouveau. L\'ancien texte est enregistré sous ~/.vscode/bashrc.before-repair.</string>
+    <string name="setup_bashrc_replaced">Votre fichier ~/.bashrc était incomplet, donc syntaxa en a écrit un nouveau. L\'ancien texte est enregistré sous ~/.vscode/bashrc.before-repair.</string>
     <string name="error_server_start">Impossible de démarrer le serveur de développement</string>
     <string name="error_server_timeout">Le serveur a mis trop de temps à démarrer</string>
 
@@ -75,7 +75,7 @@
          about to become reachable again, and a user who is not told which
          setting to look for has nothing to search on. -->
     <string name="heap_override_suspended">La limite de mémoire personnalisée définie dans settings.json a été désactivée après des plantages répétés. Modifiez vscode.server.heapCeilingMb, puis redémarrez l\'application pour essayer une autre valeur.</string>
-    <string name="notice_editor_away_from_home">Vos paramètres et vos connexions n\'ont pas été chargés, car une autre application utilise le port %1$d. Ils sont intacts : fermez cette application, appuyez sur Arrêter le serveur (ou arrêtez VSCode depuis sa notification), puis rouvrez-le.</string>
+    <string name="notice_editor_away_from_home">Vos paramètres et vos connexions n\'ont pas été chargés, car une autre application utilise le port %1$d. Ils sont intacts : fermez cette application, appuyez sur Arrêter le serveur (ou arrêtez syntaxa depuis sa notification), puis rouvrez-le.</string>
     <!-- The figure is passed in rather than written here, and it is the
          SHORTFALL the refusal measured, not the size of the unpack: this asks
          the user to free it, and what they have to free is what the device is
@@ -168,11 +168,11 @@
     <string name="server_starting">Démarrage du serveur…</string>
     <!-- Shown on the page, with the reload control, once the editor's renderer
          has died several times in a minute and the app stops reopening it. -->
-    <string name="error_renderer_crash_loop">L\'éditeur s\'est fermé de façon inattendue plusieurs fois de suite, VSCode a donc cessé de le rouvrir. Vos fichiers et le serveur sont intacts. Fermer quelques autres applications rend ce problème moins probable.</string>
-    <string name="legal_disclaimer">VSCode est compilé à partir du code source Code - OSS, sous licence MIT.\nSans affiliation avec Microsoft Corporation, ni approbation de sa part.\n\"Visual Studio Code\" et \"VSCode\" sont des marques de Microsoft.\nUtilise le registre d\'extensions Open VSX, et non la Marketplace Microsoft.</string>
+    <string name="error_renderer_crash_loop">L\'éditeur s\'est fermé de façon inattendue plusieurs fois de suite, syntaxa a donc cessé de le rouvrir. Vos fichiers et le serveur sont intacts. Fermer quelques autres applications rend ce problème moins probable.</string>
+    <string name="legal_disclaimer">syntaxa est compilé à partir du code source Code - OSS, sous licence MIT.\nSans affiliation avec Microsoft Corporation, ni approbation de sa part.\n\"Visual Studio Code\" et \"syntaxa\" sont des marques de Microsoft.\nUtilise le registre d\'extensions Open VSX, et non la Marketplace Microsoft.</string>
 
     <!-- About dialog -->
-    <string name="about_title">À propos de VSCode</string>
+    <string name="about_title">À propos de syntaxa</string>
     <string name="about_version_format">Version %s</string>
     <string name="about_licenses">Licences</string>
     <string name="licenses_title">Licences open source</string>
@@ -185,7 +185,7 @@
          dialog cannot hold a message and a list at once. `~/projects` is a path, written as the
          terminal writes it. -->
     <string name="trusted_folders_title">Dossiers de confiance</string>
-    <string name="trusted_folders_note">Oublier un dossier ne le ferme pas ; VSCode redemandera la prochaine fois que vous l\'ouvrirez.</string>
+    <string name="trusted_folders_note">Oublier un dossier ne le ferme pas ; syntaxa redemandera la prochaine fois que vous l\'ouvrirez.</string>
     <string name="trusted_folders_none">Vous n\'avez encore fait confiance à aucun dossier. ~/projects lui-même n\'est pas listé : à son ouverture, une question porte sur les dossiers qu\'il contient auxquels vous n\'avez pas encore fait confiance.</string>
     <string name="trusted_folders_forget">Oublier</string>
 
@@ -268,19 +268,19 @@
     <!-- Shown when a save could not be written out to the device folder. Names the
          consequence rather than the error: the user's next decision is whether to
          copy the file out before uninstalling, not which exception was thrown. -->
-    <string name="saf_write_back_failed">%1$s n\'est pas arrivé dans le dossier de l\'appareil. La seule copie se trouve dans VSCode.</string>
+    <string name="saf_write_back_failed">%1$s n\'est pas arrivé dans le dossier de l\'appareil. La seule copie se trouve dans syntaxa.</string>
     <!-- Shown when several saves could not be written out to the device folder: the first is
          named and the others counted, which is the quantity, so the user learns how many
          files exist only inside the app. -->
     <plurals name="saf_write_back_failed_many">
-        <item quantity="one">%1$s et %2$d autre fichier ne sont pas arrivés dans le dossier de l\'appareil. Les seules copies se trouvent dans VSCode.</item>
-        <item quantity="many">%1$s et %2$d autres fichiers ne sont pas arrivés dans le dossier de l\'appareil. Les seules copies se trouvent dans VSCode.</item>
-        <item quantity="other">%1$s et %2$d autres fichiers ne sont pas arrivés dans le dossier de l\'appareil. Les seules copies se trouvent dans VSCode.</item>
+        <item quantity="one">%1$s et %2$d autre fichier ne sont pas arrivés dans le dossier de l\'appareil. Les seules copies se trouvent dans syntaxa.</item>
+        <item quantity="many">%1$s et %2$d autres fichiers ne sont pas arrivés dans le dossier de l\'appareil. Les seules copies se trouvent dans syntaxa.</item>
+        <item quantity="other">%1$s et %2$d autres fichiers ne sont pas arrivés dans le dossier de l\'appareil. Les seules copies se trouvent dans syntaxa.</item>
     </plurals>
     <!-- Told once per folder open when more directories exist than the watch cap lets VSCode
          watch: a save in an unwatched one is not seen, so it reaches the device folder only when
          the folder is opened again. -->
-    <string name="saf_watch_limit_reached">%1$s contient plus de dossiers que VSCode ne peut en surveiller. Les enregistrements dans les plus profonds n\'arrivent dans le dossier de l\'appareil que lorsque vous le rouvrez.</string>
+    <string name="saf_watch_limit_reached">%1$s contient plus de dossiers que syntaxa ne peut en surveiller. Les enregistrements dans les plus profonds n\'arrivent dans le dossier de l\'appareil que lorsque vous le rouvrez.</string>
     <!-- Told once per folder open when the rescan that follows lost file events could not read what
          the device folder holds, so some changes may be inside VSCode only until the folder is
          opened again. -->
@@ -374,7 +374,7 @@
     <!-- The widest of the three. A write-back drain outlives the folder switch that
          stopped it and can still be streaming out of the copy, so a restart is what
          makes the copy safe to remove rather than closing the folder. -->
-    <string name="saf_mirror_folder_this_session">Ce dossier a été ouvert au cours de cette session. Redémarrez VSCode, puis supprimez-le.</string>
+    <string name="saf_mirror_folder_this_session">Ce dossier a été ouvert au cours de cette session. Redémarrez syntaxa, puis supprimez-le.</string>
 
     <!-- Reasons a bridge call did not do what it was asked. These are returned to the
          page and rendered by the bundled extension's showErrorMessage, which is the
@@ -384,25 +384,25 @@
     <!-- The caller's session token did not match. Used by both the external-URL and
          the folder-removal calls; one string because it is one situation and one
          instruction. -->
-    <string name="bridge_stale_session">VSCode n\'a pas accepté la requête. Rechargez la fenêtre et réessayez.</string>
+    <string name="bridge_stale_session">syntaxa n\'a pas accepté la requête. Rechargez la fenêtre et réessayez.</string>
     <!-- Too many storage commands already outstanding. The four that walk the disk share
          one thread with a bounded queue, so this is a wait and not a fault, and it needs
          its own sentence: bridge_stale_session above tells the reader to reload the
          window, which does not drain that thread and costs them their editor state on the
          way to waiting exactly as long. Named by AndroidBridge.STORAGE_BUSY. -->
-    <string name="bridge_storage_busy">VSCode traite déjà une autre requête de stockage. Réessayez dans un instant.</string>
+    <string name="bridge_storage_busy">syntaxa traite déjà une autre requête de stockage. Réessayez dans un instant.</string>
     <!-- No Activity wired the removal callback, so nothing could have been removed.
          Distinct from a refusal with a reason: this is a mistake in the app rather
          than a state the user can act on, and saying "that folder is in use" would
          send them looking for a folder to close. -->
-    <string name="bridge_reclaim_unavailable">VSCode ne peut pas gérer le stockage des dossiers de l\'appareil pour le moment.</string>
+    <string name="bridge_reclaim_unavailable">syntaxa ne peut pas gérer le stockage des dossiers de l\'appareil pour le moment.</string>
     <!-- Nothing on the device claimed the link. The one refusal the user can act on. -->
-    <string name="open_url_no_handler">VSCode ne l\'a pas ouvert. Aucune application de cet appareil ne gère ce lien.</string>
+    <string name="open_url_no_handler">syntaxa ne l\'a pas ouvert. Aucune application de cet appareil ne gère ce lien.</string>
     <!-- Every other launch failure, with the class name of the exception substituted. The
          class name and never its message: ActivityNotFoundException quotes the whole
          Intent and FileUriExposedException quotes the file, so the message would hand
          the address back to the page that supplied it. -->
-    <string name="open_url_failed">VSCode n\'a pas pu ouvrir ce lien : %1$s</string>
+    <string name="open_url_failed">syntaxa n\'a pas pu ouvrir ce lien : %1$s</string>
 
     <!-- A folder copied out to the device that did not arrive whole. Counts entries
          rather than naming them, because the failure is usually folder-wide and forty
@@ -418,7 +418,7 @@
     <!-- The same folder stopped by the enumeration cap rather than by a refusal. Named
          separately because the cause is a limit this app chose, not the device saying
          no, and the user's next move is to copy the rest out by hand. -->
-    <string name="saf_upload_capped">%1$s est trop volumineux pour être copié en entier. Le reste est resté dans VSCode.</string>
+    <string name="saf_upload_capped">%1$s est trop volumineux pour être copié en entier. Le reste est resté dans syntaxa.</string>
     <!-- Files only the app's copy holds that an open keeps inside the app because it cannot
          tell them from a document deleted in the device folder: an earlier version may have
          lost its note of them, or the folder lists as empty, or its record cannot be read.
@@ -427,11 +427,11 @@
          the device, which saving again does not send. Saving a kept file again in the editor
          does send it. The string is for one file (%1$s the folder, %2$s the file); the plural
          is used for two or more and names the first of them (%3$s). -->
-    <string name="saf_file_kept_in_app">%1$s : le fichier %2$s reste uniquement dans VSCode, car il a peut-être été supprimé dans le dossier de l\'appareil. Enregistrez-le de nouveau pour l\'y envoyer.</string>
+    <string name="saf_file_kept_in_app">%1$s : le fichier %2$s reste uniquement dans syntaxa, car il a peut-être été supprimé dans le dossier de l\'appareil. Enregistrez-le de nouveau pour l\'y envoyer.</string>
     <plurals name="saf_files_kept_in_app">
-        <item quantity="one">%2$s : %1$d fichier, %3$s, reste uniquement dans VSCode, car il a peut-être été supprimé dans le dossier de l\'appareil. Enregistrez-le de nouveau pour l\'y envoyer.</item>
-        <item quantity="many">%2$s : %1$d fichiers, dont %3$s, restent uniquement dans VSCode, car ils ont peut-être été supprimés dans le dossier de l\'appareil. Enregistrez un fichier de nouveau pour l\'y envoyer.</item>
-        <item quantity="other">%2$s : %1$d fichiers, dont %3$s, restent uniquement dans VSCode, car ils ont peut-être été supprimés dans le dossier de l\'appareil. Enregistrez un fichier de nouveau pour l\'y envoyer.</item>
+        <item quantity="one">%2$s : %1$d fichier, %3$s, reste uniquement dans syntaxa, car il a peut-être été supprimé dans le dossier de l\'appareil. Enregistrez-le de nouveau pour l\'y envoyer.</item>
+        <item quantity="many">%2$s : %1$d fichiers, dont %3$s, restent uniquement dans syntaxa, car ils ont peut-être été supprimés dans le dossier de l\'appareil. Enregistrez un fichier de nouveau pour l\'y envoyer.</item>
+        <item quantity="other">%2$s : %1$d fichiers, dont %3$s, restent uniquement dans syntaxa, car ils ont peut-être été supprimés dans le dossier de l\'appareil. Enregistrez un fichier de nouveau pour l\'y envoyer.</item>
     </plurals>
     <!-- Shown once when sending what a program changed while a device folder opened stopped
          partway. What was not sent is one of three things, and the sentence covers each: a
@@ -485,7 +485,7 @@
          updated, rather than because it is being installed for the first time.
          Distinct from extracting_message so that a user who did not expect a
          wait learns why there is one. -->
-    <string name="status_updating_app">Mise à jour de VSCode…</string>
+    <string name="status_updating_app">Mise à jour de syntaxa…</string>
 
     <!-- Opening a device folder. The sync can take a while on a large folder and
          the dialog is not cancellable, so it has to say what is happening.
@@ -587,7 +587,7 @@
     <!-- Shown once on the launch after a crash. The report is quoted into the
          message because the audience is developers, and truncated by the caller
          before it arrives. -->
-    <string name="crash_title">VSCode a planté</string>
+    <string name="crash_title">syntaxa a planté</string>
     <string name="crash_message">L\'application a planté lors d\'une session précédente.\n\n%1$s</string>
     <string name="crash_dismiss">Fermer</string>
     <string name="crash_copy_report">Copier le rapport</string>
@@ -597,7 +597,7 @@
          quoted exactly as the palette lists it because the reader's next action
          is to type it, and it is the one part of this sentence a translator must
          leave in English. -->
-    <string name="storage_low_warning">Stockage faible (%1$s disponible). Exécutez \"VSCode: Manage Device Folder Storage\" depuis la palette de commandes.</string>
+    <string name="storage_low_warning">Stockage faible (%1$s disponible). Exécutez \"syntaxa: Manage Device Folder Storage\" depuis la palette de commandes.</string>
 
     <!-- An Android System WebView older than the one this app is tested against.
          Both versions are arguments: the installed one is read off the device and
@@ -609,7 +609,7 @@
          changes when it does, and passing it as a number invites a translator to
          treat "%2$s or newer" as a count to inflect. -->
     <string name="webview_below_minimum_title">Android System WebView n\'est pas à jour</string>
-    <string name="webview_below_minimum">Android System WebView est en version %1$s sur cet appareil. VSCode a besoin de la version %2$s ou d\'une version plus récente : en dessous, les aperçus Markdown et les panneaux d\'extensions, comme le chat, restent vides. Mettez à jour Android System WebView depuis le Play Store.</string>
+    <string name="webview_below_minimum">Android System WebView est en version %1$s sur cet appareil. syntaxa a besoin de la version %2$s ou d\'une version plus récente : en dessous, les aperçus Markdown et les panneaux d\'extensions, comme le chat, restent vides. Mettez à jour Android System WebView depuis le Play Store.</string>
     <string name="webview_update">Mettre à jour</string>
 
     <!-- The extra key row, all of it spoken rather than drawn.
@@ -749,5 +749,5 @@
          one English word survived inside an otherwise translated About dialog. -->
     <string name="about_version_unknown">inconnue</string>
     <string name="saf_folder_unavailable">La copie locale de ce dossier de l\'appareil n\'est plus disponible. Ouvrez de nouveau le dossier depuis l\'appareil.</string>
-    <string name="saf_workspace_multiple_folders">Cet espace de travail couvre plusieurs dossiers de l\'appareil. Un seul dossier de l\'appareil est synchronisé à la fois ; les modifications dans les autres restent dans VSCode jusqu\'à ce que ces dossiers soient ouverts directement.</string>
+    <string name="saf_workspace_multiple_folders">Cet espace de travail couvre plusieurs dossiers de l\'appareil. Un seul dossier de l\'appareil est synchronisé à la fois ; les modifications dans les autres restent dans syntaxa jusqu\'à ce que ces dossiers soient ouverts directement.</string>
 </resources>

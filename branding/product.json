@@ -58,8 +58,8 @@
     "nodejsArtifactFeed"
   ],
   "set": {
-    "nameShort": "VSCode",
-    "nameLong": "VSCode",
+    "nameShort": "syntaxa",
+    "nameLong": "syntaxa",
     "applicationName": "vscode",
     "dataFolderName": ".vscode",
     "serverApplicationName": "vscode-server",
@@ -73,8 +73,8 @@
     ],
     "telemetryOptIn": false,
     "enableTelemetry": false,
-    "reportIssueUrl": "https://github.com/CROGNIZANT/vscode-phone/issues/new",
-    "licenseUrl": "https://github.com/CROGNIZANT/vscode-phone/blob/main/LICENSE",
-    "serverLicenseUrl": "https://github.com/CROGNIZANT/vscode-phone/blob/main/LICENSE"
+    "reportIssueUrl": "https://github.com/CROGNIZANT/syntaxa/issues/new",
+    "licenseUrl": "https://github.com/CROGNIZANT/syntaxa/blob/main/LICENSE",
+    "serverLicenseUrl": "https://github.com/CROGNIZANT/syntaxa/blob/main/LICENSE"
   }
 }

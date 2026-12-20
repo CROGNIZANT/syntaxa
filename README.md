@@ -1,20 +1,20 @@
 <p align="center">
-  <img src="docs/logo/vscode.png" alt="VSCode Logo" width="150">
+  <img src="docs/logo/syntaxa.png" alt="syntaxa logo" width="150">
 </p>
 
-<h1 align="center">VSCode <sub>by krish</sub></h1>
+<h1 align="center">syntaxa</h1>
 
 <p align="center">
-  <strong>VSCode, natively on Android.</strong><br>
+  <strong>syntaxa, natively on Android.</strong><br>
   A full-featured IDE on your phone, not a toy editor, not a cloud IDE.<br>
   Download. Open. Code.
 </p>
 
 <p align="center">
-  <a href="https://github.com/CROGNIZANT/vscode-phone/releases"><img src="https://img.shields.io/github/v/release/CROGNIZANT/vscode-phone?style=flat-square&logo=github" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/CROGNIZANT/vscode-phone?style=flat-square" alt="License"></a>
-  <a href="https://github.com/CROGNIZANT/vscode-phone/stargazers"><img src="https://img.shields.io/github/stars/CROGNIZANT/vscode-phone?style=flat-square&logo=github" alt="Stars"></a>
-  <a href="https://github.com/CROGNIZANT/vscode-phone/issues"><img src="https://img.shields.io/github/issues/CROGNIZANT/vscode-phone?style=flat-square" alt="Issues"></a>
+  <a href="https://github.com/CROGNIZANT/syntaxa/releases"><img src="https://img.shields.io/github/v/release/CROGNIZANT/syntaxa?style=flat-square&logo=github" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/CROGNIZANT/syntaxa?style=flat-square" alt="License"></a>
+  <a href="https://github.com/CROGNIZANT/syntaxa/stargazers"><img src="https://img.shields.io/github/stars/CROGNIZANT/syntaxa?style=flat-square&logo=github" alt="Stars"></a>
+  <a href="https://github.com/CROGNIZANT/syntaxa/issues"><img src="https://img.shields.io/github/issues/CROGNIZANT/syntaxa?style=flat-square&logo=github" alt="Issues"></a>
   <a href="https://github.com/CROGNIZANT"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
 </p>
 
@@ -48,8 +48,8 @@ wait for a laptop,
 wait for better internet,
 wait for better circumstances.
 
-VSCode is a refusal of that waiting.
-VSCode exists for people with talent, discipline, and ideas, but without access to expensive hardware.
+syntaxa is a refusal of that waiting.
+syntaxa exists for people with talent, discipline, and ideas, but without access to expensive hardware.
 
 We believe access to software creation should depend on effort and curiosity, not on purchasing power.
 So this project brings a real development environment to Android:
@@ -70,13 +70,13 @@ If you are **ready to learn**, you should be able to **start today**.
 
 ## 🌍 Why Now?
 
-| Signal                    | Latest data                                                                                                                                          | Why this matters for VSCode                                                           |
+| Signal                    | Latest data                                                                                                                                          | Why this matters for syntaxa                                                     |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Phone-first world         | In 2024, global smartphone shipments reached **1.24 billion**, while PC shipments were **262.7 million** (about **4.7x** more smartphones than PCs). | Many people will have a phone before they ever own a laptop.                             |
 | Access is still unequal   | In 2025, **6 billion** people are online, but only **23%** of people in low-income countries use the Internet.                                       | Access to coding tools is still uneven, so lower-barrier tooling matters.                |
 | Mobile is the gateway     | In 2025, **82%** of people aged 10+ own a mobile phone globally (but only **53%** in low-income economies).                                          | The most available computing device is already in people's pockets.                      |
 | Cost blocks participation | In 2025, fixed broadband in low-income countries can cost **more than one quarter of average income**.                                               | Local/offline-capable workflows are not a luxury; they are necessary.                    |
-| Familiar tooling wins     | In Stack Overflow Developer Survey 2025, **75.9%** of respondents reported using Visual Studio Code.                                                 | Bringing the real VSCode experience to Android reduces learning and switching friction. |
+| Familiar tooling wins     | In Stack Overflow Developer Survey 2025, **75.9%** of respondents reported using Visual Studio Code.                                                 | Bringing the real Code - OSS editor experience to Android reduces learning and switching friction. |
 
 ### Data Sources
 
@@ -97,16 +97,16 @@ If you are **ready to learn**, you should be able to **start today**.
 
 ## 🤝 Our Promise
 
-- We will keep VSCode practical for low-resource conditions, not just high-end setups.
+- We will keep syntaxa practical for low-resource conditions, not just high-end setups.
 - We will prioritize reliability and usefulness over hype.
 - We will build in public and listen to learners, contributors, and first-time developers.
 - We will measure success by how many people can start and keep building, not installs alone.
 
 ## ✨ Features
 
-- **Real VSCode**: Monaco Editor, Workbench UI, Command Palette, and all the features you know.
+- **Real editor**: the Code - OSS workbench, Monaco editor, Command Palette, and the features developers expect.
 - **Extension Support**: Install themes, linters, language support, and more from [Open VSX](https://open-vsx.org).
-- **Interface In Your Language**: The editor's interface follows the phone's language, in thirteen of them (Chinese Simplified and Traditional, Czech, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish), with no language pack to install. The app's own screens are translated too, and so are VSCode's own commands, settings and walkthrough; an extension you install from Open VSX carries its own translations or none.
+- **Interface In Your Language**: The editor's interface follows the phone's language, in thirteen of them (Chinese Simplified and Traditional, Czech, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish), with no language pack to install. The app's own screens are translated too, and so are the workbench's own commands, settings and walkthrough; an extension you install from Open VSX carries its own translations or none.
 - **Integrated Terminal**: Full bash terminal with real PTY support (tmux, bash line editing and the Node and Python REPLs all work).
 - **Batteries Included**: Node.js, Python 3, Git, npm, SSH, and essential tools bundled out of the box.
 - **Offline-First**: Code without an internet connection. Everything runs locally on your device.
@@ -131,16 +131,16 @@ If you are **ready to learn**, you should be able to **start today**.
 
 ## 🏗 Architecture
 
-VSCode runs a local VSCode Server instance on your Android device. The VSCode Web Client renders inside a WebView, and the VSCode Server (Node.js) runs as a native ARM64 process. The app retains a loopback endpoint and relays HTTP and WebSocket traffic to Node through a private filesystem socket.
+syntaxa runs a local Code - OSS server instance on your Android device. The syntaxa web client renders inside a WebView, and the server (Node.js) runs as a native ARM64 process. The app retains a loopback endpoint and relays HTTP and WebSocket traffic to Node through a private filesystem socket.
 
 ```mermaid
 flowchart TD
   subgraph APP["Android App (Kotlin)"]
     WV["WebView"]
-    WEB["VSCode Web Client (vscode-web)"]
+    WEB["syntaxa Web Client"]
     KEY["Extra Key Row [Tab][Esc][Ctrl][Alt][F1-F12] + cursor trackpad"]
-    NODE["Node.js Process (VSCode Server, vscode-reh, ARM64)"]
-    REH["VSCode Server (vscode-reh)"]
+    NODE["Node.js Process (Code - OSS server, vscode-reh, ARM64)"]
+    REH["Code - OSS Server (vscode-reh)"]
     EXT["Extension Host"]
     TERM["Terminal (node-pty)"]
     FS["File System / Search"]
@@ -171,7 +171,7 @@ flowchart TD
 
 ### Install
 
-1. **Download** the APK from [Releases](https://github.com/CROGNIZANT/vscode-phone/releases) and install it (arm64-v8a, Android 10 or newer).
+1. **Download** the APK from [Releases](https://github.com/CROGNIZANT/syntaxa/releases) and install it (arm64-v8a, Android 10 or newer).
 2. Open the app. Core binaries extract automatically the first time, behind a progress bar.
 3. Pick your languages (Ruby, Java 25, C/C++). They install automatically.
 4. Start coding. Editor, terminal, and tools are ready.
@@ -193,15 +193,18 @@ flowchart TD
 - **Python** 3.x (used by the download and verification scripts).
 - **Git**.
 
-You do **not** build VSCode locally: the server tree is built once per VSCode version by a
+You do **not** build the editor server locally: the server tree is built once per Code - OSS version by a
 separate workflow and fetched as a verified tarball by `scripts/fetch-vscode-oss.sh`.
 
 ### Build Steps
 
 ```bash
 # Clone the repository
-git clone https://github.com/CROGNIZANT/vscode-phone.git
-cd VSCode
+git clone https://github.com/CROGNIZANT/syntaxa.git
+cd syntaxa
+
+# Regenerate the brand assets from branding/logo/syntaxa-source.png
+python3 scripts/generate-branding-icons.py
 
 # Build the Android app
 (cd android && ./gradlew assembleDebug)
@@ -266,8 +269,8 @@ We welcome contributions in code, docs, testing, UX feedback, and bug reports. I
 
 ```bash
 # Get started
-git clone https://github.com/CROGNIZANT/vscode-phone.git
-cd VSCode
+git clone https://github.com/CROGNIZANT/syntaxa.git
+cd syntaxa
 
 # Read the contributing guide for setup details
 # See CONTRIBUTING.md
@@ -277,8 +280,8 @@ Please read our [Contributing Guide](CONTRIBUTING.md) before submitting a Pull R
 
 Quick links:
 
-- 🐛 [Report a Bug](https://github.com/CROGNIZANT/vscode-phone/issues/new?template=bug_report.yml)
-- 💡 [Request a Feature](https://github.com/CROGNIZANT/vscode-phone/issues/new?template=feature_request.yml)
+- 🐛 [Report a Bug](https://github.com/CROGNIZANT/syntaxa/issues/new?template=bug_report.yml)
+- 💡 [Request a Feature](https://github.com/CROGNIZANT/syntaxa/issues/new?template=feature_request.yml)
 - 📖 [Documentation](docs/)
 
 ## 📚 Documentation
@@ -295,12 +298,12 @@ Quick links:
 | [Risk Matrix](docs/08-RISK_MATRIX.md)                                        | Known risks and mitigation strategies                      |
 | [Development Guide](docs/09-DEVELOPMENT_GUIDE.md)                            | Pointer to CONTRIBUTING.md, which carries the build and contribution steps |
 | [Release Plan](docs/10-RELEASE_PLAN.md)                                      | Release strategy, CI/CD, Play Store                        |
-| [User Guide](docs/USER_GUIDE.md)                                             | How to use VSCode (keyboard, terminal, extensions, debugging, SSH) |
+| [User Guide](docs/USER_GUIDE.md)                                             | How to use syntaxa (keyboard, terminal, extensions, debugging, SSH) |
 | [Milestones](MILESTONES.md)                                                  | Development milestones M0-M6                               |
 | [Glossary](docs/11-GLOSSARY.md)                                              | Terms and definitions                                      |
 | [Implementation Plan](docs/12-IMPLEMENTATION_PLAN.md)                        | Week-by-week task breakdown with dependencies              |
 | [Third-Party Attribution](NOTICE.md)                                         | Licenses for all bundled software                          |
-| [Privacy Policy](https://github.com/CROGNIZANT/vscode-phone/blob/main/docs/PRIVACY_POLICY.md) | Data collection and privacy practices                      |
+| [Privacy Policy](https://github.com/CROGNIZANT/syntaxa/blob/main/docs/PRIVACY_POLICY.md) | Data collection and privacy practices                      |
 
 ## 🔒 Security
 
@@ -308,41 +311,40 @@ If you discover a security vulnerability, please **do not** open a public issue.
 
 ## ⚖️ Legal
 
-VSCode is **not affiliated with or endorsed by Microsoft Corporation**.
+syntaxa is **not affiliated with or endorsed by Microsoft Corporation**.
 
 The bundled editor server is built from the MIT-licensed [Code - OSS](https://github.com/microsoft/vscode) source, with this project's Android patches and branding applied before the build. Its licence and third-party notices ship inside the tree, at `android/app/src/main/assets/vscode-reh/LICENSE.txt` and `ThirdPartyNotices.txt`.
 
-- "Visual Studio Code" and "VSCode" are trademarks of Microsoft.
+- "Visual Studio Code" is a trademark of Microsoft. syntaxa is an independent project.
 - Uses [Open VSX](https://open-vsx.org) extension registry, not Microsoft Marketplace.
 - See [NOTICE.md](NOTICE.md) for third-party attribution.
-- See [Privacy Policy](https://github.com/CROGNIZANT/vscode-phone/blob/main/docs/PRIVACY_POLICY.md) for data practices.
+- See [Privacy Policy](https://github.com/CROGNIZANT/syntaxa/blob/main/docs/PRIVACY_POLICY.md) for data practices.
 
 ## 💖 Support
 
-VSCode is free and open source. If it helps you code on the go, you can support its development through [GitHub Sponsors](https://github.com/CROGNIZANT).
+syntaxa is free and open source. If it helps you code on the go, you can support its development through [GitHub Sponsors](https://github.com/CROGNIZANT).
 
 <a href="https://github.com/CROGNIZANT"><img src="https://img.shields.io/badge/Sponsor_on_GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" height="40"/></a>
 
 ## 🌐 Connect
 
-Built by [Krish Singh](https://github.com/CROGNIZANT) — more work at **[krishdev.ai.studio](https://krishdev.ai.studio)**.
+Built and maintained by the syntaxa community.
 
 ---
 
 ## 📄 License
 
-VSCode's **own** source (the Android app, the build scripts, and the bundled configuration) is licensed under the **MIT License**. See [LICENSE](LICENSE).
+syntaxa's **own** source (the Android app, the build scripts, and the bundled configuration) is licensed under the **MIT License**. See [LICENSE](LICENSE).
 
-That licence does not extend to the third-party components VSCode downloads or bundles; each carries its own terms, listed in [NOTICE.md](NOTICE.md).
+That licence does not extend to the third-party components syntaxa downloads or bundles; each carries its own terms, listed in [NOTICE.md](NOTICE.md).
 
 ---
 
 <p align="center">
-  <a href="https://github.com/CROGNIZANT/vscode-phone/issues">🐛 Issues</a> •
-  <a href="https://github.com/CROGNIZANT/vscode-phone/releases">📦 Releases</a> •
-  <a href="https://krishdev.ai.studio"> 🔗 Portfolio</a>
+  <a href="https://github.com/CROGNIZANT/syntaxa/issues">🐛 Issues</a> •
+  <a href="https://github.com/CROGNIZANT/syntaxa/releases">📦 Releases</a> •
 </p>
 
 <p align="center">
-  Made with ❤️ for mobile developers everywhere by Krish Singh &amp; VSCode Phone Community
+  Made with ❤️ for mobile developers everywhere: syntaxa
 </p>

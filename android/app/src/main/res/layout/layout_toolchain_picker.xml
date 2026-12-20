@@ -38,27 +38,29 @@
                 android:gravity="center"
                 android:text="@string/picker_title"
                 android:textColor="@color/colorOnSurface"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.01" />
 
             <!-- Subtitle -->
             <TextView
                 android:id="@+id/pickerSubtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:alpha="0.6"
+                android:layout_marginTop="10dp"
+                android:alpha="0.72"
                 android:gravity="center"
                 android:text="@string/picker_subtitle"
                 android:textColor="@color/colorOnSurface"
-                android:textSize="14sp" />
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp" />
 
             <!-- Toolchain cards grid -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/toolchainGrid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="28dp"
                 android:layout_marginBottom="16dp"
                 android:clipToPadding="false"
                 android:nestedScrollingEnabled="false" />
@@ -81,7 +83,7 @@
     <!-- Continue button -->
     <Button
         android:id="@+id/continueButton"
-        android:layout_width="200dp"
+        android:layout_width="240dp"
         android:layout_height="wrap_content"
         android:minHeight="48dp"
         android:layout_marginBottom="12dp"

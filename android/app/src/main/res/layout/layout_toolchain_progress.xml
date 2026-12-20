@@ -52,8 +52,9 @@
                 android:gravity="center"
                 android:text="@string/progress_title"
                 android:textColor="@color/colorOnSurface"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.01" />
 
             <!-- Progress rows container (dynamically populated) -->
             <LinearLayout

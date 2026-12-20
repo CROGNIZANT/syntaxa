@@ -237,7 +237,7 @@ class ToolchainRegistryTest {
             assertEquals("toolchain_cpp", cpp!!.packName)
             assertEquals("C/C++", cpp.displayName)
             assertEquals(
-                "https://github.com/CROGNIZANT/vscode-phone/releases/latest/download/toolchain_cpp.zip",
+                "https://github.com/CROGNIZANT/syntaxa/releases/latest/download/toolchain_cpp.zip",
                 cpp.downloadUrl,
             )
         }
@@ -249,7 +249,7 @@ class ToolchainRegistryTest {
             assertEquals("toolchain_codex", codex!!.packName)
             assertEquals("Codex", codex.displayName)
             assertEquals(
-                "https://github.com/CROGNIZANT/vscode-phone/releases/latest/download/toolchain_codex.zip",
+                "https://github.com/CROGNIZANT/syntaxa/releases/latest/download/toolchain_codex.zip",
                 codex.downloadUrl,
             )
         }

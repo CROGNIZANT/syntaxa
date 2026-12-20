@@ -47,6 +47,12 @@
 
     <!-- Notification -->
 
+    <!-- Arranged UI: one subtle outline shared by cards and panels, plus the
+         raised card surface. Both are tuned for the editor's dark ground and
+         keep text at the same contrast as the surfaces they sit on. -->
+    <color name="colorOutline">#3A4149</color>
+    <color name="colorSurfaceRaised">#2A2B2E</color>
+
     <!-- Toolchain picker -->
     <color name="colorCardSelected">#1A007ACC</color>
     <color name="colorSuccess">#4EC9B0</color>

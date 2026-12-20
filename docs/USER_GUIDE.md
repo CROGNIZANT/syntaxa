@@ -24,7 +24,7 @@ A practical guide to using VSCode, the full VSCode IDE running natively on your 
 
 ### What Happens on First Open
 
-1. **Install**. Download from the [Releases](https://github.com/CROGNIZANT/vscode-phone/releases). The core download is roughly 210 MB (the APK on GitHub Releases is 219 MB), and you need about 800 MB free for the extraction that follows.
+1. **Install**. Download from the [Releases](https://github.com/CROGNIZANT/syntaxa/releases). The core download is roughly 210 MB (the APK on GitHub Releases is 219 MB), and you need about 800 MB free for the extraction that follows.
 2. **Binary extraction**. On first launch, VSCode extracts bundled tools (Node.js, Python, Git, Bash, and others) to internal storage. About 603 MB of files are unpacked, one file at a time behind a progress bar, so allow minutes rather than seconds on a slower device. They occupy more than that on disk, because the filesystem allocates every file and directory in whole blocks, and setup counts that allocation and adds a small margin: the ~800 MB above is what it insists on having free before it will start. It happens on the first launch and again after every app update or reinstall, because extraction follows the installed package's version and update timestamp rather than only what is already unpacked. An update needs far less free space than a fresh install (the app credits what it already holds, so roughly 230 MB for a complete tree rather than 800 MB), but it does re-copy the files and it does take minutes. A first run that is interrupted and retried with the same installed package is the one case that does not start over: files already the right size are left alone.
 3. **Language Picker**. A prompt asks "What do you code in?" with options for Ruby, Java and C/C++. It comes back at each launch until you answer it with Continue or Skip (a Continue that chose something counts once its downloads have ended, so if the app ends before they finish, the picker comes back at the next launch), and your answer is not final: touch and hold the app icon and pick **Manage toolchains** to add or remove them later. Whatever you select downloads there on the setup screen, one at a time; a download that fails is skipped and the rest continue. Skip goes straight to the editor.
 4. **Ready**. The VSCode editor loads with terminal, file explorer, and all bundled tools available immediately.
@@ -1195,7 +1195,7 @@ it; install it from the Toolchains screen, as described in the next section.
 Toolchains are never bundled inside the APK. Play Store installs fetch them as
 on-demand asset packs; sideloaded installs download them over HTTPS from this app
 version's GitHub Release when the asset is available, falling back to the
-[latest release](https://github.com/CROGNIZANT/vscode-phone/releases/latest).
+[latest release](https://github.com/CROGNIZANT/syntaxa/releases/latest).
 Either way they land in the app's own storage and survive app updates.
 
 ### Installing After Setup
@@ -2032,7 +2032,7 @@ Recovery is bounded, because reloading a page that is itself the cause only repe
 
 If the editor freezes, reloads by itself or the app closes, run **VSCode: Copy Bug Report** from the Command Palette once the editor is back. The report opens in a new editor tab: the device and app version, how Android recorded the app's recent exits (one it declared not responding shows as `ANR`, one closed to free memory as `LOW_MEMORY`), each time the process that draws the editor died, the newest crash logs and the last 200 lines of the server log. Nothing is sent anywhere.
 
-Read it before you share it. The server log can name your files and folders, and you can delete any line you want kept private. Then tap **Copy** in the notification that comes with it, or **Copy Bug Report** in the status bar, which stays there while the report is open, and paste the report into an issue at [github.com/CROGNIZANT/vscode-phone/issues](https://github.com/CROGNIZANT/vscode-phone/issues).
+Read it before you share it. The server log can name your files and folders, and you can delete any line you want kept private. Then tap **Copy** in the notification that comes with it, or **Copy Bug Report** in the status bar, which stays there while the report is open, and paste the report into an issue at [github.com/CROGNIZANT/syntaxa/issues](https://github.com/CROGNIZANT/syntaxa/issues).
 
 ---
 

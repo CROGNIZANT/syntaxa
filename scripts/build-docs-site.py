@@ -44,7 +44,7 @@ PAGES = [
         "output": SITE / "guide.html",
         "title": "User guide",
         "description": (
-            "How to use VSCode: the editor, the terminal, extensions, Git and "
+            "How to use syntaxa: the editor, the terminal, extensions, Git and "
             "SSH, on-demand toolchains, and what Android does not allow."
         ),
         "nav": "guide",
@@ -53,14 +53,14 @@ PAGES = [
         "source": ROOT / "docs/PRIVACY_POLICY.md",
         "output": SITE / "privacy-policy.html",
         "title": "Privacy policy",
-        "description": "What VSCode stores, what it sends, and to whom.",
+        "description": "What syntaxa stores, what it sends, and to whom.",
         "nav": "privacy",
     },
     {
         "source": ROOT / "CHANGELOG.md",
         "output": SITE / "changelog.html",
         "title": "Release notes",
-        "description": "What changed in each release of VSCode.",
+        "description": "What changed in each release of syntaxa.",
         # Not in the header: it has room for three links on a phone.
         "nav": "changelog",
     },
@@ -69,7 +69,7 @@ PAGES = [
 NAV = [
     ("guide", "guide.html", "User guide"),
     ("privacy", "privacy-policy.html", "Privacy"),
-    (None, "https://github.com/CROGNIZANT/vscode-phone", "GitHub"),
+    (None, "https://github.com/CROGNIZANT/syntaxa", "GitHub"),
 ]
 
 # Filled in by assets/site.js from what the deploy read; hidden until then.
@@ -171,11 +171,11 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{html.escape(page["title"])} | VSCode</title>
+<title>{html.escape(page["title"])} | syntaxa</title>
 <meta name="description" content="{html.escape(page["description"])}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0e1116">
-<link rel="icon" href="assets/vscode.png" type="image/png">
+<link rel="icon" href="assets/syntaxa.png" type="image/png">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
@@ -187,8 +187,8 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="./">
-      <img src="assets/vscode.png" alt="" width="128" height="128">
-      VSCode
+      <img src="assets/syntaxa.png" alt="" width="128" height="128">
+      syntaxa
     </a>
     <nav class="site-nav" aria-label="Main">
 {nav}
@@ -210,22 +210,22 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
     <div class="footer-grid">
       <div>
         <a class="brand" href="./">
-          <img src="assets/vscode.png" alt="" width="128" height="128">
-          VSCode
+          <img src="assets/syntaxa.png" alt="" width="128" height="128">
+          syntaxa
         </a>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="guide.html">User guide</a>
         <a href="privacy-policy.html">Privacy policy</a>
-        <a href="https://github.com/CROGNIZANT/vscode-phone">Source{STARS}</a>
+        <a href="https://github.com/CROGNIZANT/syntaxa">Source{STARS}</a>
         <a href="changelog.html">Release notes</a>
-        <a href="https://github.com/CROGNIZANT/vscode-phone/releases">Releases</a>
-        <a href="https://github.com/CROGNIZANT/vscode-phone/issues">Report an issue</a>
+        <a href="https://github.com/CROGNIZANT/syntaxa/releases">Releases</a>
+        <a href="https://github.com/CROGNIZANT/syntaxa/issues">Report an issue</a>
       </nav>
     </div>
     <p class="disclaimer">
-      VSCode is not affiliated with or endorsed by Microsoft Corporation.
-      "Visual Studio Code" and "VSCode" are trademarks of Microsoft. Built from
+      syntaxa is not affiliated with or endorsed by Microsoft Corporation.
+      "Visual Studio Code" is a trademark of Microsoft. syntaxa is independent. Built from
       the MIT-licensed Code&nbsp;-&nbsp;OSS source code, and using the Open VSX
       extension registry rather than the Microsoft Marketplace.
     </p>

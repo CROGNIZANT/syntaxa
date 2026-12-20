@@ -4,19 +4,19 @@
     android:id="@+id/toolchainCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
+    android:layout_margin="8dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/colorSurface"
-    app:cardCornerRadius="8dp"
-    app:cardElevation="0dp"
-    app:strokeColor="@android:color/transparent"
-    app:strokeWidth="0dp">
+    app:cardBackgroundColor="@color/colorSurfaceRaised"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/colorOutline"
+    app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="14dp">
+        android:padding="16dp">
 
         <!-- Toolchain name -->
         <TextView
@@ -24,8 +24,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:textColor="@color/colorOnSurface"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:textStyle="bold"
+            android:letterSpacing="0.01"
             app:layout_constraintEnd_toStartOf="@+id/checkmark"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

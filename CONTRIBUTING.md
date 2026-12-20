@@ -46,11 +46,11 @@ This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.
 
 ```bash
 # Fork the repository on GitHub, then:
-git clone https://github.com/CROGNIZANT/vscode-phone.git
+git clone https://github.com/CROGNIZANT/syntaxa.git
 cd VSCode
 
 # Add upstream remote
-git remote add upstream https://github.com/CROGNIZANT/vscode-phone.git
+git remote add upstream https://github.com/CROGNIZANT/syntaxa.git
 ```
 
 ### Preparing Assets
@@ -1051,9 +1051,9 @@ override silently removes it from the running product.
 
 ### Before You Start
 
-1. Check [existing issues](https://github.com/CROGNIZANT/vscode-phone/issues) and [PRs](https://github.com/CROGNIZANT/vscode-phone/pulls) to avoid duplicating work.
+1. Check [existing issues](https://github.com/CROGNIZANT/syntaxa/issues) and [PRs](https://github.com/CROGNIZANT/syntaxa/pulls) to avoid duplicating work.
 2. For large changes, open an issue first to discuss the approach.
-3. Issues labeled [`good first issue`](https://github.com/CROGNIZANT/vscode-phone/labels/good%20first%20issue) or [`help wanted`](https://github.com/CROGNIZANT/vscode-phone/labels/help%20wanted) are good starting points.
+3. Issues labeled [`good first issue`](https://github.com/CROGNIZANT/syntaxa/labels/good%20first%20issue) or [`help wanted`](https://github.com/CROGNIZANT/syntaxa/labels/help%20wanted) are good starting points.
 
 ### Making Changes
 
@@ -1113,7 +1113,7 @@ An issue is cheap. Re-deriving a defect someone already found is not.
 
 ## Reporting Bugs
 
-Before reporting, check [existing issues](https://github.com/CROGNIZANT/vscode-phone/issues).
+Before reporting, check [existing issues](https://github.com/CROGNIZANT/syntaxa/issues).
 
 Include in your bug report:
 - **Device model** and **Android version**
@@ -1125,14 +1125,14 @@ Include in your bug report:
 
 ## Suggesting Features
 
-Use the [Feature Request template](https://github.com/CROGNIZANT/vscode-phone/issues/new?template=feature_request.yml). Describe:
+Use the [Feature Request template](https://github.com/CROGNIZANT/syntaxa/issues/new?template=feature_request.yml). Describe:
 - The problem your feature would solve
 - Your proposed solution
 - Alternatives you have considered
 
 ## Questions?
 
-- [Issues](https://github.com/CROGNIZANT/vscode-phone/issues) -- for questions, bugs and feature requests
+- [Issues](https://github.com/CROGNIZANT/syntaxa/issues) -- for questions, bugs and feature requests
 
 ---
 

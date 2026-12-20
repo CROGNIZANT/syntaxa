@@ -423,7 +423,7 @@ def page(entries, release_tag):
     final URL, and a release-asset URL redirects to an expiring signed address
     on another host.
     """
-    base = f"https://github.com/CROGNIZANT/vscode-phone/releases/download/{release_tag}"
+    base = f"https://github.com/CROGNIZANT/syntaxa/releases/download/{release_tag}"
     rows = []
     # A notices file is linked beside its wheel, with a digest like any other
     # link. pip skips a link that is not a distribution, measured with pip 26 on
