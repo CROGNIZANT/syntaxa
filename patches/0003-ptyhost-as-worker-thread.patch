@@ -159,7 +159,7 @@ index 00000000..91f65adb
 +/**
 + * Runs a module that expects to be a `child_process.fork` child inside a
 + * `worker_threads` Worker, presenting the caller with the small part of the
-+ * `ChildProcess` surface that VSCode's IPC actually touches.
++ * `ChildProcess` surface that VS Code's IPC actually touches.
 + *
 + * Android 12+ kills background child processes past a system-wide limit of 32,
 + * counting every fork this product makes. Threads are not processes, so hosting

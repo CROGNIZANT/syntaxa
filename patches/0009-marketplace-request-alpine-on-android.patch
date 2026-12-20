@@ -1,6 +1,6 @@
 Ask the marketplace for the alpine build on Android.
 
-Extensions that ship native code are published per target platform, and VSCode
+Extensions that ship native code are published per target platform, and VS Code
 picks one from isAlpineLinux() plus the arch. On Android that resolves to
 linux-arm64, which is the glibc build -- and a glibc binary cannot start in an
 app process. glibc's __tls_init_tp calls set_robust_list and rseq during startup,

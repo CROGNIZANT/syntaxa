@@ -1,6 +1,6 @@
 Treat Android as Linux in platform detection.
 
-Node on Android reports process.platform === 'android'. VSCode only ever
+Node on Android reports process.platform === 'android'. VS Code only ever
 compares against 'linux', so on device isLinux, isWindows and isMacintosh are all
 false at once and every Linux-shaped decision falls through to an untested
 default. Nothing errors; the behaviour is just quietly wrong.
