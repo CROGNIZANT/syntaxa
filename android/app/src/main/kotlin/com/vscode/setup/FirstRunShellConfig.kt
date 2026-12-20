@@ -2293,7 +2293,7 @@ private val DEVICE_NPMRC_LINE =
  * `.bashrc` beside it is the opposite: appended to, never regenerated, so a user
  * may edit that one freely.
  */
-private const val BASH_ENV_HEADER = """# VSCode: sourced by NON-INTERACTIVE bash through BASH_ENV.
+private const val BASH_ENV_HEADER = """# syntaxa: sourced by NON-INTERACTIVE bash through BASH_ENV.
 # Generated at every launch -- edit ~/.bashrc instead, which is yours.
 #
 # npm, npx, pip, claude and the toolchain binaries are shell functions because

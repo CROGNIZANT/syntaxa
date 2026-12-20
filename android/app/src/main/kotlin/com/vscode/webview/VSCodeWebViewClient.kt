@@ -2040,7 +2040,7 @@ class VSCodeWebViewClient(
                 "location.replace(m.content+(i<0?'':location.href.slice(i)));})();"
 
         private const val LOCALHOST_REDIRECT_SCRIPT_SHA256 =
-            "12S0/MiWkbc/DxjB+EURR2Z2QX9aY2WLWhzAv3LvtkQ="
+            "NJIA0yM0lLYy0vBdnniGzmY5UsPiPcWZG57VwgV6K9U="
 
         internal const val LOCALHOST_REDIRECT_CSP =
             "default-src 'none'; script-src 'sha256-$LOCALHOST_REDIRECT_SCRIPT_SHA256'; base-uri 'none'"

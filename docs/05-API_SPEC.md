@@ -224,15 +224,15 @@ list of **18** command names. Grep `d.cmd ===` in `MainActivityPageScripts.kt` f
 Two of them reach no bridge method. `getUiScale` and `setUiScale` are answered by the
 page itself, since the UI scale is the page's own viewport kept in its localStorage:
 the document-start script `addUiScaleScript` registers leaves the hook they call, and
-**VSCode: UI Scale** sends both.
+**syntaxa: UI Scale** sends both.
 
 A method absent from that list is unreachable from any extension however correctly it is
 registered, which is why the toolchain install, removal and cancel calls have no callers.
 `openToolchainSettings` is on the list and now has a sender as well: the bundled
-saf-bridge extension contributes **VSCode: Manage Toolchains**, so the Toolchains
+saf-bridge extension contributes **syntaxa: Manage Toolchains**, so the Toolchains
 screen has a route from inside the editor and the launcher long-press shortcut is one of
 two ways in rather than the only one. `generateBugReport` has one too:
-**VSCode: Copy Bug Report** opens its answer in an untitled editor and copies what that
+**syntaxa: Copy Bug Report** opens its answer in an untitled editor and copies what that
 editor holds when the user chooses Copy.
 
 Adding a method to `AndroidBridge` does not publish it; the relay branch is a second,
@@ -314,7 +314,7 @@ fun openExternalUrl(url: String, authToken: String): String  // note: token LAST
 // 127.0.0.1 and localhost, and a plain VIEW intent for the rest, loopback https
 // included, which is what a dev server on this device needs.
 // Used by: every http(s) URL the workbench opens outside itself, extension
-// sign-ins included, and the bundled "VSCode: Open in Browser" command
+// sign-ins included, and the bundled "syntaxa: Open in Browser" command
 // through the relay. The workbench's default external opener calls
 // window.open, and MainActivity.injectWindowOpenOverride routes that call here.
 //
@@ -772,7 +772,7 @@ fun cancelToolchainInstall(name: String, authToken: String)  // note: token LAST
 fun openToolchainSettings(authToken: String)
 // Starts ToolchainActivity. Reachable over the relay as `openToolchainSettings`,
 // and the bundled saf-bridge extension sends it: the command palette entry
-// "VSCode: Manage Toolchains". The launcher long-press shortcut that
+// "syntaxa: Manage Toolchains". The launcher long-press shortcut that
 // SplashActivity.publishToolchainShortcut publishes is the other route.
 // ToolchainActivity is still not exported, so those two are all of them.
 ```
@@ -794,7 +794,7 @@ fun manageTrustedFolders(authToken: String)
 // other trusted folder covers, to forget any of them; a forgotten folder is asked
 // about again the next time it is opened.
 // Changes nothing on its own. Reachable over the relay as `manageTrustedFolders`;
-// the bundled saf-bridge extension sends it from VSCode: Manage Trusted Folders.
+// the bundled saf-bridge extension sends it from syntaxa: Manage Trusted Folders.
 ```
 
 #### Full Screen
@@ -815,7 +815,7 @@ fun toggleExtraKeyRow(authToken: String): Boolean
 // choice across restarts. Returns true when the row is now hidden; false when the
 // token is refused, which reads as "shown". Reachable over the relay as
 // `toggleExtraKeyRow`; the bundled saf-bridge extension sends it from
-// VSCode: Toggle Extra Key Row.
+// syntaxa: Toggle Extra Key Row.
 ```
 
 ---
@@ -1109,7 +1109,7 @@ flowchart TD
   T --> T3["ms-python.python"]
   T --> T4["dbaeumer.vscode-eslint"]
   T --> T5["bradlc.vscode-tailwindcss"]
-  O --> O1["vscode.vscode-saf-bridge (the 15 VSCode: commands)"]
+  O --> O1["vscode.vscode-saf-bridge (the 15 syntaxa: commands)"]
   O --> O2["vscode.vscode-welcome (Get Started walkthrough)"]
   O --> O3["vscode.vscode-process-monitor"]
   O --> O4["vscode.vscode-serve-network (LAN address of a dev server on this device)"]

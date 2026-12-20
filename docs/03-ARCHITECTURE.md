@@ -333,7 +333,7 @@ owning extension is what frees a slot.
 - Every binary the app installs is delivered by Play on a Play install, which keeps the app clear of the policy sentence on downloading executable code
 - Additional languages can be added later by two routes, and there is still no Settings entry:
   the launcher shortcut `SplashActivity.publishToolchainShortcut()` pushes (long-press the icon,
-  **Manage toolchains**), and the command palette entry **VSCode: Manage Toolchains**, which
+  **Manage toolchains**), and the command palette entry **syntaxa: Manage Toolchains**, which
   the bundled saf-bridge extension contributes and which reaches `ToolchainActivity` through the
   `openToolchainSettings` relay command. `ToolchainActivity` is not exported, so those two are
   all of them

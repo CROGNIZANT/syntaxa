@@ -1013,7 +1013,7 @@ internal fun connectionHealthProbe(): String =
     """.trimIndent()
 
 /**
- * Applies the size chosen with **VSCode: UI Scale** to every workbench page,
+ * Applies the size chosen with **syntaxa: UI Scale** to every workbench page,
  * as the page is parsed.
  *
  * Nothing in the workbench scales its own chrome: `editor.fontSize` and the

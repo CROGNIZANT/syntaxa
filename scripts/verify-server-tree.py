@@ -826,7 +826,7 @@ def main(tree):
     except OSError as e:
         check(False, "workbench.css is readable", str(e))
     if css is not None:
-        check("VSCode: Mobile-friendly" in css,
+        check("syntaxa: Mobile-friendly" in css,
               "workbench.css carries the mobile menu overrides",
               "the Mobile CSS append did not run")
         check('aria-label="Manage"' not in css,

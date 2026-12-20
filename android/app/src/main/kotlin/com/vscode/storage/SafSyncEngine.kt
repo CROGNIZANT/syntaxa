@@ -60,7 +60,7 @@ import kotlin.concurrent.thread
  * see [keepsDeviceDocument].
  * External changes are picked up the next time the folder is opened, which is
  * the only refresh that exists: there is no "Refresh from device" action, and the one
- * in-app action on a mirror, "VSCode: Manage Device Folder Storage", removes the
+ * in-app action on a mirror, "syntaxa: Manage Device Folder Storage", removes the
  * copy rather than refreshing it. Reopening also removes mirror files for documents
  * deleted on the device, under the conditions [reconcileDeletions] spells out, and
  * puts onto the device the files only the mirror has, under the conditions

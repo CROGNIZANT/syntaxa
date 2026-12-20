@@ -33,6 +33,10 @@ REQUIRED_PACKAGES=(
     libnghttp2
     libnghttp3
     libngtcp2
+    # libcurl's newer build links libzstd.so.1 in DT_NEEDED. Without the
+    # library beside it libcurl cannot load on a device, even though every
+    # check on the .deb itself passes.
+    zstd
     libssh2
     libexpat
     tmux
@@ -88,6 +92,7 @@ get_sonames() {
         libnghttp2)        echo "libnghttp2.so" ;;
         libnghttp3)        echo "libnghttp3.so" ;;
         libngtcp2)         echo "libngtcp2.so libngtcp2_crypto_ossl.so" ;;
+        zstd)              echo "libzstd.so.1" ;;
         libssh2)           echo "libssh2.so" ;;
         zlib)              echo "libz.so.1" ;;
         libevent)          echo "libevent-2.1.so libevent_core-2.1.so" ;;
@@ -110,7 +115,7 @@ get_sonames() {
 LIB_PACKAGES=(
     readline ncurses libiconv libandroid-support
     libcurl openssl pcre2 libexpat
-    libnghttp2 libnghttp3 libngtcp2 libssh2 zlib
+    libnghttp2 libnghttp3 libngtcp2 zstd libssh2 zlib
     libevent utf8proc libandroid-glob libedit ldns
     krb5 libresolv-wrapper
     c-ares libicu libc++ libsqlite

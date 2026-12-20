@@ -679,7 +679,7 @@ if [ ! -f "$SPDLOG_DIR/package.json" ]; then
     failed=1
 else
     cat > "$SPDLOG_DIR/index.js" <<'JSEOF'
-// VSCode: pure-JavaScript stand-in for the @vscode/spdlog native addon.
+// syntaxa: pure-JavaScript stand-in for the @vscode/spdlog native addon.
 //
 // Installed by scripts/build-native-addons.sh, which also deletes
 // build/Release/spdlog.node. Do not restore the published index.js: it loads

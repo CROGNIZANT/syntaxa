@@ -1663,7 +1663,7 @@ The row decides whether to show in one place, the inset listener installed by
 `ExtraKeyRow.setupWithRootView`, and shows only when all four hold: the soft keyboard
 is visible, the page has height to spare (`suppressedForHeight`), the user has not
 hidden it (`hiddenByUser`, which `MainActivity` persists under `extra_key_row_hidden`
-and flips through **VSCode: Toggle Extra Key Row**), and no character has been
+and flips through **syntaxa: Toggle Extra Key Row**), and no character has been
 typed on a hardware keyboard since a finger last left the screen
 (`hiddenForHardwareKeyboard`, which is not persisted). Any new reason to hide it
 belongs in that decision rather than in a direct write to `visibility`, because the

@@ -42,7 +42,7 @@ class MenuSeparatorFloorTest {
     }.readText()
 
     private val mobileMenuBlock: String =
-        buildScript.substringAfter("/* VSCode: Mobile-friendly hamburger menu overrides */")
+        buildScript.substringAfter("/* syntaxa: Mobile-friendly hamburger menu overrides */")
             .substringBefore("CSSEOF")
 
     @Test

@@ -13,7 +13,7 @@ import java.io.File
  * storage commands had no sender at all.
  *
  * What this pins is the narrower, mechanical half of that: a reference of the form
- * `VSCode: Something` must match a `title` contributed by a bundled extension. It is the
+ * `syntaxa: Something` must match a `title` contributed by a bundled extension. It is the
  * half that rots on its own: someone renames a palette entry, and a message pointing at the
  * old name keeps compiling and keeps being wrong.
  *
@@ -28,7 +28,7 @@ class CommandReferenceTest {
     private val stringsFile = File("src/main/res/values")
 
     /**
-     * Every command title contributed by a bundled extension, e.g. "VSCode: About".
+     * Every command title contributed by a bundled extension, e.g. "syntaxa: About".
      *
      * Parsed rather than pattern-matched, because a title is now written into the
      * manifest as `%command.about%` and the English text lives in
@@ -106,7 +106,7 @@ class CommandReferenceTest {
         val foundIn = sortedMapOf<String, MutableSet<String>>()
         for (file in sources) {
             for (m in REFERENCE.findAll(file.readText())) {
-                val named = "VSCode: " + m.groupValues[1].trim()
+                val named = "syntaxa: " + m.groupValues[1].trim()
                 foundIn.getOrPut(file.extension) { sortedSetOf() }.add(named)
                 if (named !in titles) {
                     dangling.getOrPut(named) { sortedSetOf() }.add(file.name)
@@ -123,7 +123,7 @@ class CommandReferenceTest {
         //
         // Asserted per source kind rather than in total, because the two quote the
         // name differently and only one of them is fragile: a string resource
-        // escapes it as \"VSCode: ...\" while JavaScript writes it plainly. A
+        // escapes it as \"syntaxa: ...\" while JavaScript writes it plainly. A
         // pattern that quietly stopped handling the escaped form would still match
         // the JS references and keep a total-count assertion green.
         //
@@ -136,7 +136,7 @@ class CommandReferenceTest {
         assertTrue(
             foundIn["xml"]?.isNotEmpty() == true,
             "no command reference matched in any string resource, so the escaped form " +
-                "\\\"VSCode: ...\\\" is no longer being recognised and this test is " +
+                "\\\"syntaxa: ...\\\" is no longer being recognised and this test is " +
                 "checking nothing there. Found: $foundIn",
         )
         assertTrue(
@@ -155,7 +155,7 @@ class CommandReferenceTest {
 
     private companion object {
         /** The prefix that makes a title one of ours, and the palette's grouping. */
-        const val PREFIX = "VSCode: "
+        const val PREFIX = "syntaxa: "
 
         /** `%command.about%` as a whole title value, which is what the editor substitutes. */
         val PLACEHOLDER = Regex("""%([^%]+)%""")
@@ -165,15 +165,15 @@ class CommandReferenceTest {
 
         /**
          * A reference in source text: the name must be QUOTED, which is how it appears
-         * when it is being given to a user to type: `\"VSCode: Clear Caches\"` in a
-         * Kotlin literal, `"VSCode: Copy SSH Public Key"` inside a JavaScript one.
+         * when it is being given to a user to type: `\"syntaxa: Clear Caches\"` in a
+         * Kotlin literal, `"syntaxa: Copy SSH Public Key"` inside a JavaScript one.
          *
          * The quotes are what make this specific rather than a search for the word. An
          * earlier version matched the bare prefix and flagged two CSS comments inside
-         * injected stylesheets -- banner lines beginning "VSCode: Safe area padding"
-         * and "VSCode: Enlarged touch targets" -- which name no command and never
+         * injected stylesheets -- banner lines beginning "syntaxa: Safe area padding"
+         * and "syntaxa: Enlarged touch targets" -- which name no command and never
          * reach a user.
          */
-        val REFERENCE = Regex("""\\?"VSCode: ([A-Z][^"\\\n]*)\\?"""")
+        val REFERENCE = Regex("""\\?"syntaxa: ([A-Z][^"\\\n]*)\\?"""")
     }
 }

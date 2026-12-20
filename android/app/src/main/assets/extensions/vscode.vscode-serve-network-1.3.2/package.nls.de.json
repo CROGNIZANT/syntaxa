@@ -1,5 +1,5 @@
 {
   "displayName": "VSCode Im Netzwerk bereitstellen",
   "description": "Zeigt die Adresse, unter der andere Geräte einen Entwicklungsserver auf diesem Gerät erreichen",
-  "command.serveOnNetwork": "VSCode: Im Netzwerk bereitstellen"
+  "command.serveOnNetwork": "syntaxa: Im Netzwerk bereitstellen"
 }

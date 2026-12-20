@@ -1,5 +1,5 @@
 {
   "displayName": "VSCode Pubblica in rete",
   "description": "Mostra l'indirizzo con cui altri dispositivi possono raggiungere un server di sviluppo in esecuzione su questo dispositivo",
-  "command.serveOnNetwork": "VSCode: Pubblica in rete"
+  "command.serveOnNetwork": "syntaxa: Pubblica in rete"
 }

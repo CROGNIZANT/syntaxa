@@ -21,7 +21,7 @@ import java.io.File
  * carries one of those: `AndroidBridge.generateBugReport` is a relay branch with no
  * sender, which `scripts/test-bridge-relay.js` reports on every run. This example
  * used to name `openToolchainSettings`, which has had a sender since the saf-bridge
- * extension gained its `VSCode: Manage Toolchains` command.
+ * extension gained its `syntaxa: Manage Toolchains` command.
  *
  * The manifest is read from the assets tree rather than from an installed copy on a
  * device, which is the right window: what an extension contributes is decided by

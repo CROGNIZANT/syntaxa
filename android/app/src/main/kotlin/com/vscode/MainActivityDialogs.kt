@@ -326,14 +326,14 @@ internal fun MainActivity.checkPreviousCrash() {
  * Warns the user if available storage is critically low (<100 MB).
  *
  * The command name is quoted exactly as the palette lists it
- * (`VSCode: Manage Device Folder Storage`, contributed by the bundled
+ * (`syntaxa: Manage Device Folder Storage`, contributed by the bundled
  * Android bridge extension), because the reader's next action is to type it.
  * This said "Clear caches in Settings" until 2026-08-14, and there is no
  * Settings screen: the manifest declares Splash, Main and Toolchain
  * activities and nothing else, so the sentence sent a user who was out of
  * space looking for a place that does not exist.
  *
- * It then named `VSCode: Clear Caches`, which exists but cannot free the
+ * It then named `syntaxa: Clear Caches`, which exists but cannot free the
  * directory that is usually the largest. `clearCaches` empties the npm cache,
  * the temporary directory, the crash logs and the editor's logs, and none of
  * those is `saf-mirrors`, where a copy of every device folder the user has

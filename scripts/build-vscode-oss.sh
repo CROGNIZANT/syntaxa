@@ -1039,7 +1039,7 @@ if [ ! -f "$WORKBENCH_CSS" ]; then
 fi
 cat >> "$WORKBENCH_CSS" << 'CSSEOF'
 
-/* VSCode: Mobile-friendly hamburger menu overrides */
+/* syntaxa: Mobile-friendly hamburger menu overrides */
 .menubar-menu-items-holder { min-width: 280px !important; }
 .monaco-menu .monaco-action-bar.vertical .action-item { min-height: 44px !important; }
 .monaco-menu .monaco-action-bar.vertical .action-menu-item { height: auto !important; min-height: 44px !important; }
@@ -1067,7 +1067,7 @@ cat >> "$WORKBENCH_CSS" << 'CSSEOF'
 .settings-editor .setting-item-control.select-container,
 .settings-editor .setting-item-control select { max-width: 100%; }
 CSSEOF
-grep -q "VSCode: Mobile-friendly" "$WORKBENCH_CSS" || { echo "  ERROR: append did not land" >&2; exit 1; }
+grep -q "syntaxa: Mobile-friendly" "$WORKBENCH_CSS" || { echo "  ERROR: append did not land" >&2; exit 1; }
 echo "  appended mobile menu overrides to workbench.css"
 
 step "Debug adapter"

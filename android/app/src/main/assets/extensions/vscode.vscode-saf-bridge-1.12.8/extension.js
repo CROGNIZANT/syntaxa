@@ -275,8 +275,8 @@ function activate(context) {
                     // added the old one to.
                     vscode.window.showInformationMessage(
                         result.existed
-                            ? vscode.l10n.t('An SSH key is already set up at ~/.ssh/id_ed25519. Run "VSCode: Copy SSH Public Key" to add it to your Git host.')
-                            : vscode.l10n.t('SSH key created at ~/.ssh/id_ed25519. Run "VSCode: Copy SSH Public Key" to add it to your Git host.')
+                            ? vscode.l10n.t('An SSH key is already set up at ~/.ssh/id_ed25519. Run "syntaxa: Copy SSH Public Key" to add it to your Git host.')
+                            : vscode.l10n.t('SSH key created at ~/.ssh/id_ed25519. Run "syntaxa: Copy SSH Public Key" to add it to your Git host.')
                     );
                 } else {
                     vscode.window.showErrorMessage(
@@ -301,7 +301,7 @@ function activate(context) {
                 const pubKey = /** @type {string} */ (await sendBridgeCommand('getSshPublicKey'));
                 if (!pubKey || !pubKey.trim()) {
                     vscode.window.showWarningMessage(
-                        vscode.l10n.t('No SSH key yet. Run "VSCode: Generate SSH Key" first.')
+                        vscode.l10n.t('No SSH key yet. Run "syntaxa: Generate SSH Key" first.')
                     );
                     return;
                 }
@@ -593,7 +593,7 @@ function activate(context) {
                 // no height, which is a phone in landscape.
                 vscode.window.showInformationMessage(
                     hidden
-                        ? vscode.l10n.t('Extra key row hidden. Run "VSCode: Toggle Extra Key Row" again to bring it back.')
+                        ? vscode.l10n.t('Extra key row hidden. Run "syntaxa: Toggle Extra Key Row" again to bring it back.')
                         : vscode.l10n.t('Extra key row shown. It appears above the keyboard while you type, when the screen has room for it.')
                 );
             } catch (/** @type {*} */ err) {

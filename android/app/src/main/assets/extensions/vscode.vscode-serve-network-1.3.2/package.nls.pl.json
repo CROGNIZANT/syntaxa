@@ -1,5 +1,5 @@
 {
   "displayName": "VSCode Udostępnij w sieci",
   "description": "Pokazuje adres, pod którym inne urządzenia dosięgną serwera deweloperskiego działającego na tym urządzeniu",
-  "command.serveOnNetwork": "VSCode: Udostępnij w sieci"
+  "command.serveOnNetwork": "syntaxa: Udostępnij w sieci"
 }
