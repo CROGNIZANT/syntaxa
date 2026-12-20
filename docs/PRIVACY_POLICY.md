@@ -1,7 +1,7 @@
 # VSCode Privacy Policy
 
 **Effective Date: February 13, 2026**
-**Last Updated: December 20, 2026**
+**Last Updated: December 21, 2026**
 
 ## Summary
 
