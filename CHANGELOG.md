@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.2] - 2026-12-21
+
+### Changed
+
+- Replaced the app logo with the newly supplied Syntaxa glyph; its black background is removed and the glyph is transparent everywhere it is used.
+- Refreshed launcher/profile icon, server icons, workbench marks and documentation logos from the same glyph.
+
+
 ## [1.15.1] - 2026-12-21
 
 ### Changed
