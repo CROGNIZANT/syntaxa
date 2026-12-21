@@ -162,9 +162,9 @@ VSCode is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actua
 | FR-DEV-04a | System SHALL bundle tmux in APK as a standalone tool. The editor's terminals are not wrapped in it: the default profile `FirstRunSetup` writes points at bash, and each terminal spawns bash directly through node-pty on a real PTY. The phantom-process saving comes from running the Extension Host and ptyHost as `worker_thread`s | P1 | M1 |
 | FR-DEV-05 | System SHALL deliver Ruby, Java 25, C/C++ and Codex toolchains as on-demand asset packs. Delivery is not Play-only: `ToolchainManager` reads the installing package name and, for any install that did not come from Play, downloads the same toolchains as ZIPs over HTTPS from this project's GitHub Releases, verified against a published sha256 manifest | P2 | M3 |
 | FR-DEV-06 | A package manager CLI (`vscode pkg`) is not built. No such command exists in the app or on the device; additional packages are the user's own business through the terminal. The design it would start from is `docs/04-TECHNICAL_SPEC.md` §8, and it sits on the post-release roadmap | P2 | Post-release |
-| FR-DEV-07 | Prompting for a toolchain by file type is out of scope: nothing watches which files are opened. Discovery is by the welcome walkthrough, which names Ruby, Java 25 and C/C++ and points at the picker, and by the title bar's Run button, which offers the toolchain a Ruby, Java, C or C++ file needs when it is missing, on a tap and not by watching files. The picker is also reachable from the app icon's **Manage toolchains** shortcut and from the **syntaxa: Manage Toolchains** command | P3 | M3 |
+| FR-DEV-07 | Prompting for a toolchain by file type is out of scope: nothing watches which files are opened. Discovery is by the welcome walkthrough, which names Ruby, Java 25 and C/C++ and points at the picker, and by the title bar's Run button, which offers the toolchain a Ruby, Java, C or C++ file needs when it is missing, on a tap and not by watching files. The picker is also reachable from the app icon's **Manage toolchains** shortcut and from the **Syntaxa: Manage Toolchains** command | P3 | M3 |
 | FR-DEV-08 | System SHALL provide Language Picker UI during first-run for selecting toolchains to install | P1 | M3 |
-| FR-DEV-09 | System SHALL allow installing additional toolchains later from the app icon's **Manage toolchains** launcher shortcut (`SplashActivity.publishToolchainShortcut`), matching FR-DEV-07 above, or from the Command Palette entry **syntaxa: Manage Toolchains**, which the bundled SAF bridge extension registers and which sends the `openToolchainSettings` bridge command. There is still no Settings entry, and `ToolchainActivity` is not exported | P2 | M3 |
+| FR-DEV-09 | System SHALL allow installing additional toolchains later from the app icon's **Manage toolchains** launcher shortcut (`SplashActivity.publishToolchainShortcut`), matching FR-DEV-07 above, or from the Command Palette entry **Syntaxa: Manage Toolchains**, which the bundled SAF bridge extension registers and which sends the `openToolchainSettings` bridge command. There is still no Settings entry, and `ToolchainActivity` is not exported | P2 | M3 |
 
 ### 3.8 Application Lifecycle (FR-LIFE)
 
@@ -379,7 +379,7 @@ Detailed in [API Spec § Android Bridge API](./05-API_SPEC.md#2-a-android-bridge
 
 | Data | Location | Clearable |
 |------|----------|-----------|
-| WebView cache | App cache directory, `webview_vscode` | Dropped by the app on the first launch after each update (`MainActivity.dropCacheLeftByEarlierBuild`); otherwise only through Android's own Clear cache or Clear storage, since `syntaxa: Clear Caches` does not reach it |
+| WebView cache | App cache directory, `webview_vscode` | Dropped by the app on the first launch after each update (`MainActivity.dropCacheLeftByEarlierBuild`); otherwise only through Android's own Clear cache or Clear storage, since `Syntaxa: Clear Caches` does not reach it |
 | Extension marketplace cache | App cache directory | Yes |
 | Node.js module cache | App-private node_modules | Yes |
 

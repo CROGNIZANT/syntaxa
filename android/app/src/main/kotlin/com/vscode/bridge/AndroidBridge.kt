@@ -1267,7 +1267,7 @@ class AndroidBridge(
 
     /**
      * The bug report [CrashReporter.generateBugReport] builds, which the bundled
-     * saf-bridge extension opens in an editor for **syntaxa: Copy Bug Report**.
+     * saf-bridge extension opens in an editor for **Syntaxa: Copy Bug Report**.
      * Empty only when the session token is refused: a report always has its header.
      */
     @JavascriptInterface

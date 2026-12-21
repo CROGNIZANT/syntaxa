@@ -67,7 +67,7 @@ class StorageSymlinkTest {
     @Test
     fun `clearing caches unlinks a shortcut instead of emptying what it points at`() {
         // `ln -s ~/projects/app $TMPDIR/app` in a terminal, then storage runs low and the
-        // toast says to run "syntaxa: Clear Caches". Following the link deleted every
+        // toast says to run "Syntaxa: Clear Caches". Following the link deleted every
         // file in ~/projects/app and counted their bytes as cache reclaimed.
         val precious = File(tmp, "home/projects/app").apply { mkdirs() }
         val thesis = File(precious, "thesis.txt").apply { writeText("years of work") }

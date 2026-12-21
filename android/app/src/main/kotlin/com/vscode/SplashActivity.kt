@@ -1321,7 +1321,7 @@ class SplashActivity : AppCompatActivity() {
      * appearance decided the toolchains permanently.
      *
      * There are two routes now. `saf-bridge` declares `browser`, so it reaches
-     * the relay, and its `syntaxa: Manage Toolchains` command is the sender
+     * the relay, and its `Syntaxa: Manage Toolchains` command is the sender
      * that command never had. This shortcut is the other one, and it is the one
      * that survives a workbench that has not loaded: reaching this screen
      * matters most when the editor layer is the thing that is broken, which is

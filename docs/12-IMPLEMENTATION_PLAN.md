@@ -2119,7 +2119,7 @@ android/app/src/main/res/layout/
    instead, and there is no Settings entry anywhere in the app:
    - `ToolchainPickerAdapter(ToolchainCardMode.MANAGER)`: shows installed/available/downloading state
    - Action buttons: Install, Remove (with confirmation dialog), Cancel, Retry
-   - Opened from the launcher shortcut `SplashActivity.publishToolchainShortcut()` pushes, or from the Command Palette: the bundled SAF bridge extension registers **syntaxa: Manage Toolchains**, which sends `openToolchainSettings` over the relay to `AndroidBridge`
+   - Opened from the launcher shortcut `SplashActivity.publishToolchainShortcut()` pushes, or from the Command Palette: the bundled SAF bridge extension registers **Syntaxa: Manage Toolchains**, which sends `openToolchainSettings` over the relay to `AndroidBridge`
    - Refreshes installed state on `onStart()`
 
 4. **Day 5** (polish):

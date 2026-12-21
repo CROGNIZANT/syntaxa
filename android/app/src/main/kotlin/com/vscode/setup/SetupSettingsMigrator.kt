@@ -1288,7 +1288,7 @@ internal fun wheelhouseUrl(pythonMinor: String) =
 
 
 /** First line of the pip.conf this app owns; a file without it is the user's. */
-internal const val PIP_CONF_HEADER = "# Written by VSCode on every launch."
+internal const val PIP_CONF_HEADER = "# Written by Syntaxa on every launch."
 
 
 internal fun pipConfigContent(pythonMinor: String): String = """$PIP_CONF_HEADER

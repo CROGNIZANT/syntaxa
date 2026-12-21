@@ -190,7 +190,7 @@ function activate(context) {
     // walkthrough should not reappear for that.
     //
     // The reason recorded here used to be that extension state does not survive
-    // a force-stop at all, because SIGKILL stops VSCode flushing its state DB.
+    // a force-stop at all, because SIGKILL stops Syntaxa flushing its state DB.
     // Measured on API 33: a counter in globalState and one in workspaceState both
     // came back incremented across five force-stop and relaunch cycles, so that
     // reason was wrong and [alignSecondarySideBar] relies on the opposite.

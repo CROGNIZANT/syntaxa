@@ -1013,7 +1013,7 @@ internal fun connectionHealthProbe(): String =
     """.trimIndent()
 
 /**
- * Applies the size chosen with **syntaxa: UI Scale** to every workbench page,
+ * Applies the size chosen with **Syntaxa: UI Scale** to every workbench page,
  * as the page is parsed.
  *
  * Nothing in the workbench scales its own chrome: `editor.fontSize` and the
@@ -1227,7 +1227,7 @@ animation:syntaxa-pan 1.5s ease-in-out infinite}
 <body style="background:${"#%06x".format(background and 0xFFFFFF)};color:$bodyText;">
 <div class="card">
 <img class="mark" src="data:image/png;base64,$SYNTAXA_MARK_DATA" alt="" />
-<h1 class="brand" style="color:$heading;">syntaxa</h1>
+<h1 class="brand" style="color:$heading;">Syntaxa</h1>
 <p class="status">${escapeHtml(message)}</p>
 <div class="track"><div class="bar"></div></div>
 </div></body></html>"""

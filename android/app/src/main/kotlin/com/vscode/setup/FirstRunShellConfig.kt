@@ -1678,7 +1678,7 @@ function __vscode_pip_explain {
     if [ -n "${'$'}__tk" ]; then
         echo "vscode: tkinter and turtle are not included, and pip cannot add them;" >&2
         echo "vscode: 'tk' on PyPI is an unrelated package." >&2
-        echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
+        echo "Syntaxa: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
     [ -n "${'$'}{__VSCODE_PIP_NOTED-}" ] && return 0
@@ -1687,7 +1687,7 @@ function __vscode_pip_explain {
     echo "vscode: a package failed to build. Native builds may need the optional C/C++ toolchain" >&2
     echo "vscode: and Android-compatible dependencies, or a compatible prebuilt wheel." >&2
     echo "vscode: Check pip's error output for the cause." >&2
-    echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
+    echo "Syntaxa: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
 }
 """
 
@@ -2235,7 +2235,7 @@ internal const val LINKED_SETTINGS_UNWRITTEN =
  * this line with nothing that should follow it, and if the writer's wording
  * moved the repair would silently stop recognising its own output.
  */
-private const val BASHRC_HEADER = "# VSCode bash configuration"
+private const val BASHRC_HEADER = "# Syntaxa bash configuration"
 
 
 /** What [ensureToolchainEnvSourcing] appends to a `.bashrc` that does not source the toolchain file. */
@@ -2293,7 +2293,7 @@ private val DEVICE_NPMRC_LINE =
  * `.bashrc` beside it is the opposite: appended to, never regenerated, so a user
  * may edit that one freely.
  */
-private const val BASH_ENV_HEADER = """# syntaxa: sourced by NON-INTERACTIVE bash through BASH_ENV.
+private const val BASH_ENV_HEADER = """# Syntaxa: sourced by NON-INTERACTIVE bash through BASH_ENV.
 # Generated at every launch -- edit ~/.bashrc instead, which is yours.
 #
 # npm, npx, pip, claude and the toolchain binaries are shell functions because

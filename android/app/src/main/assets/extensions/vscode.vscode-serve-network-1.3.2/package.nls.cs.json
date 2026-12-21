@@ -1,5 +1,5 @@
 {
-  "displayName": "VSCode Sdílet v síti",
+  "displayName": "Syntaxa Sdílet v síti",
   "description": "Ukáže adresu, na které ostatní zařízení dosáhnou na vývojový server běžící v tomto zařízení",
-  "command.serveOnNetwork": "syntaxa: Sdílet v síti"
+  "command.serveOnNetwork": "Syntaxa: Sdílet v síti"
 }

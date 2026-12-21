@@ -23,7 +23,7 @@
       }
     ],
     "configuration": {
-      "title": "VSCode",
+      "title": "Syntaxa",
       "properties": {
         "vscode.server.heapCeilingMb": {
           "type": [

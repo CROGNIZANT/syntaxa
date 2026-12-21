@@ -44,7 +44,7 @@ PAGES = [
         "output": SITE / "guide.html",
         "title": "User guide",
         "description": (
-            "How to use syntaxa: the editor, the terminal, extensions, Git and "
+            "How to use Syntaxa: the editor, the terminal, extensions, Git and "
             "SSH, on-demand toolchains, and what Android does not allow."
         ),
         "nav": "guide",
@@ -53,7 +53,7 @@ PAGES = [
         "source": ROOT / "docs/PRIVACY_POLICY.md",
         "output": SITE / "privacy-policy.html",
         "title": "Privacy policy",
-        "description": "What syntaxa stores, what it sends, and to whom.",
+        "description": "What Syntaxa stores, what it sends, and to whom.",
         "nav": "privacy",
     },
     {
@@ -171,7 +171,7 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{html.escape(page["title"])} | syntaxa</title>
+<title>{html.escape(page["title"])} | Syntaxa</title>
 <meta name="description" content="{html.escape(page["description"])}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0e1116">
@@ -188,7 +188,7 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
   <div class="wrap">
     <a class="brand" href="./">
       <img src="assets/syntaxa.png" alt="" width="128" height="128">
-      syntaxa
+      Syntaxa
     </a>
     <nav class="site-nav" aria-label="Main">
 {nav}
@@ -211,7 +211,7 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
       <div>
         <a class="brand" href="./">
           <img src="assets/syntaxa.png" alt="" width="128" height="128">
-          syntaxa
+          Syntaxa
         </a>
       </div>
       <nav class="footer-links" aria-label="Footer">
@@ -224,8 +224,8 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
       </nav>
     </div>
     <p class="disclaimer">
-      syntaxa is not affiliated with or endorsed by Microsoft Corporation.
-      "Visual Studio Code" is a trademark of Microsoft. syntaxa is independent. Built from
+      Syntaxa is not affiliated with or endorsed by Microsoft Corporation.
+      "Visual Studio Code" is a trademark of Microsoft. Syntaxa is independent. Built from
       the MIT-licensed Code&nbsp;-&nbsp;OSS source code, and using the Open VSX
       extension registry rather than the Microsoft Marketplace.
     </p>

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.1] - 2026-12-21
+
+### Changed
+
+- The app logo is now the supplied Syntaxa glyph: the Gemini sparkle and every watermark were removed, all backgrounds are transparent, and the launcher/profile icon uses a solid black background.
+- Every user-facing spelling of the brand is now capitalised as Syntaxa, including command palette entries, notifications, settings and bundled extension messages.
+- No user-facing VSCode branding remains: text, logos and recovery screens use Syntaxa only.
+
+
 ## [1.12.0] - 2026-12-03
 
 ### Added
@@ -20,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A folder that arrives in `~/projects` while it is open reloads the editor, which asks about it.
 - A device folder is asked about right after it is picked, before anything is copied.
 - Folders in `~/projects`, device folders and the folder open last are trusted on the first launch after the update.
-- **syntaxa: Manage Trusted Folders** lists the folders you trusted and forgets the ones you pick.
+- **Syntaxa: Manage Trusted Folders** lists the folders you trusted and forgets the ones you pick.
 
 ### Changed
 
@@ -658,11 +667,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The screen shown when the editor server could not be kept running now shows the last lines of the server log, including how each attempt that exited or failed to start ended, and offers Copy Report. The reason was written only to a file the editor could reach, and the editor was what had failed to open.
-- Opening a phone folder such as Documents with File > Open Folder or Add Folder to Workspace now warns, once per folder each time the editor server starts, that Android hides the files other apps saved there, and offers **syntaxa: Open Folder from Device**, which shows them; Don't Show Again silences it for that folder.
-- **syntaxa: Open Folder from Device** is offered in the remote indicator menu and the empty Explorer as well as the Command Palette.
-- **syntaxa: Copy Bug Report** opens the bug report in an editor, to check before copying it into an issue.
+- Opening a phone folder such as Documents with File > Open Folder or Add Folder to Workspace now warns, once per folder each time the editor server starts, that Android hides the files other apps saved there, and offers **Syntaxa: Open Folder from Device**, which shows them; Don't Show Again silences it for that folder.
+- **Syntaxa: Open Folder from Device** is offered in the remote indicator menu and the empty Explorer as well as the Command Palette.
+- **Syntaxa: Copy Bug Report** opens the bug report in an editor, to check before copying it into an issue.
 - Bug reports list the app's recent exits as Android recorded them, such as an ANR or a low-memory kill, and each renderer death the app recovered from.
-- **syntaxa: UI Scale** sets the size of the whole interface, up to 150% where the screen has room, and keeps it across restarts.
+- **Syntaxa: UI Scale** sets the size of the whole interface, up to 150% where the screen has room, and keeps it across restarts.
 - The terminal runs programs stored in the app's own storage, such as compiled programs, `#!` scripts, Git hooks, `git submodule`, npm's `.bin` commands and the commands pip installs into a virtual environment. Setting `LD_PRELOAD` to `null` under `terminal.integrated.env.linux` in the Settings editor's Remote tab turns this off.
 - The key row has a last page of quick actions: Command Palette, Quick Open, the terminal, the side bar, the bottom panel and Save, one tap each.
 - The app installs on Android 11 and newer; it needed Android 13.
@@ -754,7 +763,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - pip prefers a package's newest release with a ready-made build over a newer one it would have to compile, which this device cannot do.
 - A `pip install` that fails while building a package ends with a note that the device cannot compile C; asking for `tkinter`, `tk` or `turtle` says they are not included.
 - Opening a Python file offers to install the Black Formatter extension, which brings its own copy of black and needs nothing installed with pip. No search in the Extensions view returns it, so it could not be found by looking.
-- **syntaxa: Toggle Extra Key Row**, in the Command Palette and the remote indicator menu, hides the extra key row until it is run again, for typing on a hardware keyboard.
+- **Syntaxa: Toggle Extra Key Row**, in the Command Palette and the remote indicator menu, hides the extra key row until it is run again, for typing on a hardware keyboard.
 - Long-pressing in the editor offers Select All beside Cut, Copy and Paste.
 - Building the app from source now needs CMake. `./scripts/setup.sh` reports it missing before the downloads, and `REQUIRE_NDK=0` skips that check as it does the NDK one.
 
@@ -803,7 +812,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A device folder holding one `.code-workspace` now opens as that workspace. Android's picker can only hand back a folder, so a workspace on device storage was reachable only by finding the file in the explorer and opening it from there.
-- **syntaxa: Open Recent Folder** is now on the remote indicator in the status bar. Typing its name into the Command Palette was the only way to reach the device folder picker, which is why people could not find it.
+- **Syntaxa: Open Recent Folder** is now on the remote indicator in the status bar. Typing its name into the Command Palette was the only way to reach the device folder picker, which is why people could not find it.
 - The editor's interface now follows your phone's language: Chinese (Simplified and Traditional), Czech, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish and Turkish. Nothing to install, and a language nobody has translated the editor into stays English.
 - The app's own screens are translated into those same languages, and Android's per-app language picker now lists them.
 - VSCode's own commands, settings and the Get Started walkthrough are translated into the same thirteen languages as the editor.
@@ -903,8 +912,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Long pressing a key through a screen reader now opens its alternate characters. The layer needed a finger held on the key, so `'` and `\` were unreachable.
 - Ctrl+Enter and Alt+Enter now work from the extra key row. The soft keyboard reports Enter as an edit rather than a key, so a latched modifier was spent on a plain newline.
 - A closing parenthesis is reachable by long pressing the `()` key. Nothing else on the row could type one.
-- The Toolchains screen has a Command Palette entry, **syntaxa: Manage Toolchains**. The launcher icon's shortcut was the only route to it.
-- **syntaxa: About**, which carries the licence notices and the written offer of source, is now on the remote indicator in the status bar as well as in the Command Palette.
+- The Toolchains screen has a Command Palette entry, **Syntaxa: Manage Toolchains**. The launcher icon's shortcut was the only route to it.
+- **Syntaxa: About**, which carries the licence notices and the written offer of source, is now on the remote indicator in the status bar as well as in the Command Palette.
 - Files served to extension webviews answer byte-range requests, which is what seeking in a media preview needs.
 - The release build can be exercised without publishing one. It cannot publish: the job that writes is gated on the trigger, so a dispatched run reports green having released nothing.
 - A unit-test coverage report, on request: `./gradlew :app:createDebugUnitTestCoverageReport -PvscodeCoverage`. Nothing gates on the figure and the suite CI runs stays uninstrumented.
@@ -1549,7 +1558,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The cache clear no longer deletes files outside the cache. A shortcut left in the temporary directory was followed out of it, and the project it pointed at was deleted and counted as reclaimed.
 - The storage breakdown stops counting the same files repeatedly through links; it was reporting several hundred megabytes that are not in your storage.
-- The low-storage warning names something you can do. It pointed at a Settings screen that does not exist; **syntaxa: Show Storage Usage** and **syntaxa: Clear Caches** are now reachable.
+- The low-storage warning names something you can do. It pointed at a Settings screen that does not exist; **Syntaxa: Show Storage Usage** and **Syntaxa: Clear Caches** are now reachable.
 - Crash logs are written again on Android 13, 14 and 15. The report asked the thread for an identifier that only exists on Android 16, inside a catch that swallowed the failure.
 - Crash reports from a release build can be read again. The mapping file was produced during the build and discarded; it is now kept with the release.
 
@@ -1602,7 +1611,7 @@ VSCode is now publicly available on Google Play. This release represents the cum
 ### Added
 - CI/CD pipeline: test job in CI, tag-triggered release workflow, GitHub Pages deployment
 - Privacy policy hosted on GitHub Pages
-- "syntaxa: About" command in command palette with version info and legal links
+- "Syntaxa: About" command in command palette with version info and legal links
 - Third-party attribution file (NOTICE.md)
 - User guide documentation
 - Full changelog with milestone history

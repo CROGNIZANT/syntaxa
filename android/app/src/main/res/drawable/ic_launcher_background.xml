@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The glyph is white, so the adaptive icon needs a dark ground. Kept in sync
-     with scripts/generate-branding-icons.py BACKGROUND and the standalone
-     server/docs icons: all four are rebuilt from the same source artwork. -->
+<!-- The Syntaxa launcher/profile icon uses a solid black ground behind the
+     glyph. Keep in sync with scripts/generate-branding-icons.py BACKGROUND. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <gradient
-        android:angle="135"
-        android:endColor="#080B10"
-        android:startColor="#16202C"
-        android:type="linear" />
+    <solid android:color="#000000" />
 </shape>

@@ -255,7 +255,7 @@ internal suspend fun MainActivity.copyBugReport(sdkInt: Int = Build.VERSION.SDK_
         CrashReporter.generateBugReport(this@copyBugReport)
     }
     val clipboard = getSystemService(android.content.ClipboardManager::class.java)
-    val clip = android.content.ClipData.newPlainText("VSCode Bug Report", report)
+    val clip = android.content.ClipData.newPlainText("Syntaxa Bug Report", report)
     // Marked sensitive before it goes anywhere, because of what this clip
     // holds: [CrashReporter.generateBugReport] gathers the last 200 lines of
     // server output and the text of the three most recent crash logs. Android
@@ -326,14 +326,14 @@ internal fun MainActivity.checkPreviousCrash() {
  * Warns the user if available storage is critically low (<100 MB).
  *
  * The command name is quoted exactly as the palette lists it
- * (`syntaxa: Manage Device Folder Storage`, contributed by the bundled
+ * (`Syntaxa: Manage Device Folder Storage`, contributed by the bundled
  * Android bridge extension), because the reader's next action is to type it.
  * This said "Clear caches in Settings" until 2026-08-14, and there is no
  * Settings screen: the manifest declares Splash, Main and Toolchain
  * activities and nothing else, so the sentence sent a user who was out of
  * space looking for a place that does not exist.
  *
- * It then named `syntaxa: Clear Caches`, which exists but cannot free the
+ * It then named `Syntaxa: Clear Caches`, which exists but cannot free the
  * directory that is usually the largest. `clearCaches` empties the npm cache,
  * the temporary directory, the crash logs and the editor's logs, and none of
  * those is `saf-mirrors`, where a copy of every device folder the user has

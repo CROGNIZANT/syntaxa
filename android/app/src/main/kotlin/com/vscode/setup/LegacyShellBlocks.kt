@@ -246,7 +246,7 @@ __vscode_pip_explain() {
     if [ -n "${'$'}__tk" ]; then
         echo "vscode: tkinter and turtle are not included, and pip cannot add them;" >&2
         echo "vscode: 'tk' on PyPI is an unrelated package." >&2
-        echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
+        echo "Syntaxa: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
     [ -n "${'$'}{__VSCODE_PIP_NOTED-}" ] && return 0
@@ -255,7 +255,7 @@ __vscode_pip_explain() {
     echo "vscode: a package failed to build. If it has a part written in C, it cannot" >&2
     echo "vscode: be built here: this device has no C compiler and cannot run one." >&2
     echo "vscode: Pure Python packages install." >&2
-    echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
+    echo "Syntaxa: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
 }
 """)
 
@@ -367,7 +367,7 @@ __vscode_pip_explain() {
     if [ -n "${'$'}__tk" ]; then
         echo "vscode: tkinter and turtle are not included, and pip cannot add them;" >&2
         echo "vscode: 'tk' on PyPI is an unrelated package." >&2
-        echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
+        echo "Syntaxa: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
     [ -n "${'$'}{__VSCODE_PIP_NOTED-}" ] && return 0
@@ -376,7 +376,7 @@ __vscode_pip_explain() {
     echo "vscode: a package failed to build. Native builds may need the optional C/C++ toolchain" >&2
     echo "vscode: and Android-compatible dependencies, or a compatible prebuilt wheel." >&2
     echo "vscode: Check pip's error output for the cause." >&2
-    echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
+    echo "Syntaxa: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
 }
 """)
 

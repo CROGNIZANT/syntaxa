@@ -1,5 +1,5 @@
 {
-  "displayName": "VSCode 编辑器菜单",
+  "displayName": "Syntaxa 编辑器菜单",
   "description": "编辑器上下文菜单的附加项",
   "command.selectAll": "选择全部"
 }

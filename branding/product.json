@@ -58,8 +58,8 @@
     "nodejsArtifactFeed"
   ],
   "set": {
-    "nameShort": "syntaxa",
-    "nameLong": "syntaxa",
+    "nameShort": "Syntaxa",
+    "nameLong": "Syntaxa",
     "applicationName": "vscode",
     "dataFolderName": ".vscode",
     "serverApplicationName": "vscode-server",

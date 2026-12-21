@@ -1,5 +1,5 @@
 {
-  "displayName": "VSCode Открыть доступ по сети",
+  "displayName": "Syntaxa Открыть доступ по сети",
   "description": "Показывает адрес, по которому другие устройства могут обратиться к серверу разработки на этом устройстве",
-  "command.serveOnNetwork": "syntaxa: Открыть доступ по сети"
+  "command.serveOnNetwork": "Syntaxa: Открыть доступ по сети"
 }

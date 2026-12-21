@@ -49,7 +49,7 @@ function isStale(snapshot) {
 // "Don't Show Again" lasts while the setting stays off: turning it on clears it, so a person who
 // turns it off again later is told again.
 //
-// VSCode reads the settings file more leniently than platform-fix.js, which recovers from no syntax error
+// Syntaxa reads the settings file more leniently than platform-fix.js, which recovers from no syntax error
 // (a missing comma, say) and reads nothing from a file over 1 MiB or nested more than 64 levels deep, and so
 // keeps the engine off over a file whose box the Settings editor shows ticked.
 // The panel then fails with the same spawn error, so this compares the two readings, through what
@@ -71,9 +71,9 @@ function offerAntigravityEngine() {
         if (globalState.get(ENGINE_DECLINED)) globalState.update(ENGINE_DECLINED, undefined);
         const gate = globalThis[ENGINE_GATE];
         if (gate && !gate.engineTurnedOn()) {
-            vscode.window.showWarningMessage(vscode.l10n.t('The setting Antigravity: Run Engine shows as on, but VSCode reads it ' +
-                'as off in {0}, so the Google Antigravity engine stays off. VSCode reads nothing from that file when it has an ' +
-                'error VSCode works around, such as a missing comma, when it is larger than 1 MiB, or when its nesting is more ' +
+            vscode.window.showWarningMessage(vscode.l10n.t('The setting Antigravity: Run Engine shows as on, but Syntaxa reads it ' +
+                'as off in {0}, so the Google Antigravity engine stays off. Syntaxa reads nothing from that file when it has an ' +
+                'error Syntaxa works around, such as a missing comma, when it is larger than 1 MiB, or when its nesting is more ' +
                 'than 64 levels deep. Correct the file, then reload the window.', gate.settingsFile));
         }
         return;
@@ -83,7 +83,7 @@ function offerAntigravityEngine() {
     const turnOn = vscode.l10n.t('Turn On and Reload');
     const never = vscode.l10n.t("Don't Show Again");
     vscode.window.showWarningMessage(
-        vscode.l10n.t('Google Antigravity is installed, but VSCode keeps its engine off. While the engine runs, ' +
+        vscode.l10n.t('Google Antigravity is installed, but Syntaxa keeps its engine off. While the engine runs, ' +
             'other apps on this phone can reach it and use the account signed in to it. Turn it on only ' +
             'on a phone whose apps you trust.'),
         turnOn,
@@ -123,10 +123,10 @@ function activate(context) {
     statusBarItem.command = 'vscode.showProcesses';
     statusBarItem.name = vscode.l10n.t('Process Monitor');
     statusBarItem.text = '$(pulse) --';
-    statusBarItem.tooltip = vscode.l10n.t('VSCode Process Monitor: loading...');
+    statusBarItem.tooltip = vscode.l10n.t('Syntaxa Process Monitor: loading...');
     statusBarItem.show();
 
-    outputChannel = vscode.window.createOutputChannel(vscode.l10n.t('VSCode Processes'));
+    outputChannel = vscode.window.createOutputChannel(vscode.l10n.t('Syntaxa Processes'));
 
     // Register commands
     const showCmd = vscode.commands.registerCommand('vscode.showProcesses', () => {
@@ -178,7 +178,7 @@ function activate(context) {
             statusBarItem.text = '$(pulse) --';
             statusBarItem.backgroundColor = undefined;
             statusBarItem.tooltip = vscode.l10n.t(
-                'VSCode Process Monitor: no process data for {0} s, so the count is no longer live.',
+                'Syntaxa Process Monitor: no process data for {0} s, so the count is no longer live.',
                 STALE_AFTER_MS / 1000
             );
             return;
@@ -263,7 +263,7 @@ function updateStatusBar(snapshot) {
     // The condition, never the measurement. Both of these used to name the
     // count, the terminals and the language servers, and all three froze: the
     // status bar above is re-set on every poll, but a notification is composed
-    // once, latched by the flags below, and VSCode gives no way to edit one
+    // once, latched by the flags below, and Syntaxa gives no way to edit one
     // that is already open. So the two disagreed on screen: measured on an
     // API 35 emulator, the toast read 8 while the bar read 7, and the toast was
     // simply older. The warning used to name the idle baseline, a constant of the
@@ -414,7 +414,7 @@ function showProcessTree() {
         ? new Date(s.timestamp).toLocaleTimeString()
         : vscode.l10n.t('time not recorded');
 
-    outputChannel.appendLine(vscode.l10n.t('VSCode Process Tree ({0})', time));
+    outputChannel.appendLine(vscode.l10n.t('Syntaxa Process Tree ({0})', time));
     outputChannel.appendLine(vscode.l10n.t('Total phantom processes: {0}', s.total));
     if (s.budget) {
         // Two numbers and not three. A `reclaim` threshold sat between them

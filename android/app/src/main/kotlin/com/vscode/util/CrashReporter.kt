@@ -183,7 +183,7 @@ object CrashReporter {
         val sb = StringBuilder()
         val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US)
 
-        sb.appendLine("=== VSCode Bug Report ===")
+        sb.appendLine("=== Syntaxa Bug Report ===")
         sb.appendLine("Generated: ${dateFormat.format(Date())}")
         sb.appendLine()
 

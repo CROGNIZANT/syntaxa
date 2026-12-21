@@ -564,7 +564,7 @@ def main(tree):
     except (OSError, ValueError) as e:
         check(False, "product.json is readable JSON", str(e))
     if product is not None:
-        check(product.get("nameLong") == "syntaxa", "product.json is branded",
+        check(product.get("nameLong") == "Syntaxa", "product.json is branded",
               f"nameLong = {product.get('nameLong')!r}")
         # workbench.js hardcodes *.vscode-cdn.net and the WebView cannot reach it;
         # the template being absent is what makes the Kotlin-side interception the
@@ -826,7 +826,7 @@ def main(tree):
     except OSError as e:
         check(False, "workbench.css is readable", str(e))
     if css is not None:
-        check("syntaxa: Mobile-friendly" in css,
+        check("Syntaxa: Mobile-friendly" in css,
               "workbench.css carries the mobile menu overrides",
               "the Mobile CSS append did not run")
         check('aria-label="Manage"' not in css,

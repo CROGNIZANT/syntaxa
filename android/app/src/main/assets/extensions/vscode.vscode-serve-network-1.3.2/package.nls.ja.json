@@ -1,5 +1,5 @@
 {
-  "displayName": "VSCode ネットワークで公開",
+  "displayName": "Syntaxa ネットワークで公開",
   "description": "このデバイスで動いている開発サーバーに他のデバイスから接続するためのアドレスを表示します",
-  "command.serveOnNetwork": "syntaxa: ネットワークで公開"
+  "command.serveOnNetwork": "Syntaxa: ネットワークで公開"
 }

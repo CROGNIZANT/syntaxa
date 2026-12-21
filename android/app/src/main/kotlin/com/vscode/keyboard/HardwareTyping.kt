@@ -8,7 +8,7 @@ import android.view.InputDevice
  *
  * The extra key row repeats keys a hardware keyboard already has, and some
  * keyboard apps keep their soft keyboard up beside one, so the row went on taking
- * its height out of the editor for nothing. `syntaxa: Toggle Extra Key Row`
+ * its height out of the editor for nothing. `Syntaxa: Toggle Extra Key Row`
  * answers that by hand; this is what lets the row stand down on its own, for the
  * length of a run of typing on the hardware keyboard, and come back when a finger
  * has been on the screen.

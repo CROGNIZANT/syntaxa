@@ -129,7 +129,7 @@ internal fun MainActivity.injectSafeAreaCSS() {
             var style = document.createElement('style');
             style.id = 'vscode-safe-area-css';
             style.textContent = [
-                '/* syntaxa: Safe area padding for round-corner devices */',
+                '/* Syntaxa: Safe area padding for round-corner devices */',
                 '.part.activitybar {',
                 '  padding-left: env(safe-area-inset-left, 0px);',
                 '  padding-top: env(safe-area-inset-top, 0px);',
@@ -2836,7 +2836,7 @@ internal fun MainActivity.injectTouchTargetCSS() {
             var s = document.createElement('style');
             s.id = 'vscode-touch-css';
             s.textContent = [
-                '/* syntaxa: Enlarged touch targets for touch input */',
+                '/* Syntaxa: Enlarged touch targets for touch input */',
                 '@media (pointer: coarse) {',
                 // NO height floor on a row, tab or status entry, deliberately.
                 // Three used to be here and all three were measured on an API 36
@@ -2932,7 +2932,7 @@ internal fun MainActivity.injectTouchTargetCSS() {
                 // `font-size` declarations in workbench.css, this build registers
                 // no window zoom action and ignores `window.zoomLevel`, and
                 // `WebSettings.textZoom` is pinned at 100. What does reach it is
-                // syntaxa: UI Scale, which scales the whole page through its
+                // Syntaxa: UI Scale, which scales the whole page through its
                 // viewport (addUiScaleScript). These sizes are the 100% it scales.
                 //
                 // Measured on an API 37 emulator through the DevTools protocol, at

@@ -418,7 +418,7 @@ class ExtraKeyRow @JvmOverloads constructor(
     var onImeVisibilityChanged: ((Boolean) -> Unit)? = null
 
     /**
-     * Whether the user has turned the row off, with syntaxa: Toggle Extra Key Row.
+     * Whether the user has turned the row off, with Syntaxa: Toggle Extra Key Row.
      *
      * For typing on a hardware keyboard, which carries every key the row offers,
      * while the soft keyboard stays up beside it: some keyboard apps keep a

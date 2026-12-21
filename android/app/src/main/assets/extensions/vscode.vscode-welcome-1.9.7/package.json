@@ -16,7 +16,7 @@
   "main": "./extension.js",
   "contributes": {
     "configuration": {
-      "title": "VSCode",
+      "title": "Syntaxa",
       "properties": {
         "vscode.layout.autoHideSideBar": {
           "type": "string",

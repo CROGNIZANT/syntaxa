@@ -22,8 +22,8 @@ body:
     id: version
     attributes:
       label: VSCode Version
-      description: '"syntaxa: About" in the Command Palette shows it, and so does Android Settings > Apps > syntaxa.'
-      placeholder: 1.15.0
+      description: '"Syntaxa: About" in the Command Palette shows it, and so does Android Settings > Apps > Syntaxa.'
+      placeholder: 1.15.1
     validations:
       required: true
   - type: input
@@ -37,5 +37,5 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: 'Run "syntaxa: Copy Bug Report" from the Command Palette and paste the result. Read it first: the server log can name your files and folders.'
+      description: 'Run "Syntaxa: Copy Bug Report" from the Command Palette and paste the result. Read it first: the server log can name your files and folders.'
       render: text

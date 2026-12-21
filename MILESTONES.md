@@ -1,4 +1,4 @@
-# syntaxa: Development Milestones
+# Syntaxa: Development Milestones
 
 ## Overview
 
@@ -427,7 +427,7 @@ M6 (Release)   → Play Store release
 
 4. **Language Picker UI** (`SplashActivity.kt`, `ToolchainActivity.kt`, `ToolchainPickerAdapter.kt`)
    - [x] First-run UI: "What do you code in?" with language checkboxes (`SplashActivity.showToolchainPicker()`, `layout_toolchain_picker.xml`)
-   - [x] Toolchains screen for adding/removing languages post-install (`ToolchainActivity` with MANAGER mode, `activity_toolchain.xml`). Reached by long-pressing the launcher icon and choosing **Manage toolchains** (`SplashActivity.publishToolchainShortcut()`), or from the Command Palette entry **syntaxa: Manage Toolchains**, which the bundled SAF bridge extension sends as the `openToolchainSettings` bridge command; there is no Settings entry and the activity is not exported
+   - [x] Toolchains screen for adding/removing languages post-install (`ToolchainActivity` with MANAGER mode, `activity_toolchain.xml`). Reached by long-pressing the launcher icon and choosing **Manage toolchains** (`SplashActivity.publishToolchainShortcut()`), or from the Command Palette entry **Syntaxa: Manage Toolchains**, which the bundled SAF bridge extension sends as the `openToolchainSettings` bridge command; there is no Settings entry and the activity is not exported
    - [x] Download progress UI, error handling, retry (`SplashActivity.startDownloads()`, `layout_toolchain_progress.xml`, `Action.RETRY/CANCEL`)
    - [x] Size display per toolchain before download (`ToolchainPickerAdapter` shows `~${formatSize(info.estimatedSize)}`)
 

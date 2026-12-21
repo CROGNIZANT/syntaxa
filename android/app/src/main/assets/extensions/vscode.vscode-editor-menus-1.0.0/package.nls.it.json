@@ -1,5 +1,5 @@
 {
-  "displayName": "VSCode Menu dell'editor",
+  "displayName": "Syntaxa Menu dell'editor",
   "description": "Voci aggiuntive per il menu di scelta rapida dell'editor",
   "command.selectAll": "Seleziona tutto"
 }

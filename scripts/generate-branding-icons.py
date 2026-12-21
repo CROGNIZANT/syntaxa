@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Rebuild every syntaxa brand asset from the supplied source logo.
+"""Rebuild every Syntaxa brand asset from the supplied source logo.
 
-The source is ``branding/logo/syntaxa-source.png``: a monochrome mark on a dark
-rounded tile with a white margin. The white margin and the dark tile are both
-background, so the useful artwork is the white glyph inside the tile. This
-script isolates that glyph, turns its luminance into an alpha channel, and
-writes:
+The source is ``branding/logo/syntaxa-source.png``: the Syntaxa glyph on a fully
+transparent square canvas, with the Gemini watermark already removed. The
+script keeps the glyph's original blue/cyan colours and alpha, and writes:
 
   * android/app/src/main/res/mipmap-*/ic_launcher_foreground.png
-      transparent white glyph, inset to the adaptive-icon safe area
+      transparent coloured glyph, inset to the adaptive-icon safe area
   * branding/server/code-192.png, code-512.png, favicon.ico
       the same glyph on the app's dark brand ground, for the web client
   * branding/workbench/code-icon.svg, letterpress.svg
@@ -34,25 +32,17 @@ import zlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "branding/logo/syntaxa-source.png"
 
-# The glyph's bounding box in the 554x554 source, measured by flood-filling the
-# white margin away from the image border. Everything outside this box inside
-# the dark tile is pure black, so luminance is a clean alpha for the glyph.
-GLYPH_BOX = (100, 100, 452, 452)
-
 # Android adaptive icons: the foreground is a 108dp canvas and the visible
 # circle is 66dp. Keep the mark inside that circle.
 ADAPTIVE_GLYPH_FRACTION = 0.58
 
-# Brand ground for the standalone icons: the mid-tone of the launcher's
-# diagonal gradient in android/app/src/main/res/drawable/ic_launcher_background.xml.
-BACKGROUND = (13, 17, 23)  # #0D1117
+# The launcher/profile icon and the standalone web icons use a solid black
+# ground behind the glyph.
+BACKGROUND = (0, 0, 0)  # #000000
 
-# Watermark/titlebar colours. One theme-agnostic letterpress has to read on
-# both the dark and light editor grounds, so the brand blue is used at a
-# translucent alpha rather than white or black.
-WORKBENCH_MARK = (0, 122, 204)
+# The workbench watermark and titlebar keep the glyph's own colours; the
+# watermark is translucent so it reads on both dark and light editor grounds.
 WORKBENCH_ALPHA = 0.55
-TITLEBAR_MARK = (230, 237, 243)
 
 MIPMAPS = {
     "mdpi": 108,
@@ -179,24 +169,9 @@ def write_ico(path, source_png, size):
 # ---------------------------------------------------------------------------
 
 def glyph_alpha(source):
-    """Turn the source mark into a white RGBA image with a transparent ground.
-
-    The tile and the margin are both removed: inside GLYPH_BOX everything that
-    is not artwork is pure black, so each pixel's luminance is its opacity.
-    """
-    sw, sh, pixels = read_png(source)
-    x0, y0, x1, y1 = GLYPH_BOX
-    if not (0 <= x0 < x1 <= sw and 0 <= y0 < y1 <= sh):
-        raise ValueError("GLYPH_BOX is outside the source image")
-    out = []
-    for y in range(y0, y1):
-        row = []
-        for x in range(x0, x1):
-            r, g, b, a = pixels[y][x]
-            light = (299 * r + 587 * g + 114 * b) // 1000
-            row.append((255, 255, 255, min(a, light)))
-        out.append(row)
-    return out
+    """Return the source mark as RGBA, preserving its colours and alpha."""
+    _, _, pixels = read_png(source)
+    return [list(row) for row in pixels]
 
 
 def resample(src, dst_width, dst_height):
@@ -320,11 +295,11 @@ def main():
     staging.unlink()
     print("  branding/server/favicon.ico  multi-size")
 
-    titlebar = centred(64, glyph, 0.74, TITLEBAR_MARK)
+    titlebar = centred(64, glyph, 0.74)
     (ROOT / "branding/workbench/code-icon.svg").write_text(svg_with_image(64, titlebar))
     print("  branding/workbench/code-icon.svg")
 
-    watermark = centred(256, glyph, 0.74, WORKBENCH_MARK, WORKBENCH_ALPHA)
+    watermark = centred(256, glyph, 0.74, alpha_scale=WORKBENCH_ALPHA)
     (ROOT / "branding/workbench/letterpress.svg").write_text(svg_with_image(256, watermark))
     print("  branding/workbench/letterpress.svg")
 

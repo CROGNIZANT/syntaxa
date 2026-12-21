@@ -172,8 +172,8 @@ unrelated to the versionName. 1.0.0 shipped as 10; 1.1.0 ships as 12, because 11
 was uploaded and burned.
 
 ```kotlin
-versionCode = 26
-versionName = "1.15.0"
+versionCode = 27
+versionName = "1.15.1"
 ```
 
 This document described an encoded scheme, `major * 1_000_000 + minor * 10_000 +
@@ -475,13 +475,13 @@ with no section naming the version a user installed.
    a. Upgrade: `gh release download v<previous> -p app-release.apk
       -D /tmp/vscode-prev`, `adb install` it, finish setup, install Ruby and
       open a device folder. Then `adb install -r` the new APK and launch it from
-      the launcher. Setup runs again, syntaxa: About names X.Y.Z, the folder
+      the launcher. Setup runs again, Syntaxa: About names X.Y.Z, the folder
       reopens, `ruby --version` prints in a new terminal, and SF-2 passes
    b. Fresh: `adb uninstall com.vscode`, install the new APK and finish
       setup; the toolchain picker comes first, then the notification dialog.
       Run TC-2, SF-1, SF-2 and SF-16, and ED-6 pasting into a terminal with
-      "Terminal: Paste into Active Terminal". syntaxa: About > Licenses shows
-      no "[... is missing from this build]" line, syntaxa: Open in Browser on
+      "Terminal: Paste into Active Terminal". Syntaxa: About > Licenses shows
+      no "[... is missing from this build]" line, Syntaxa: Open in Browser on
       an https address opens a Custom Tab, and the extra key row swipes through
       its pages. Before the tag exists TC-2 pins the previous release ("falling
       back to the latest release"): this step tests the app, not the new ZIPs.

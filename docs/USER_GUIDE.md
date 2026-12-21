@@ -61,7 +61,7 @@ VSCode is VSCode. If you have used VSCode on desktop, everything works the same 
   Android 10 is stricter and denies the listing outright, so there the dialog
   says the folder does not exist and offers to create it: use the route below.
 - For a folder anywhere else on the device, choose **On the device** in that
-  question, or run **syntaxa: Open Folder from Device**: tap the remote
+  question, or run **Syntaxa: Open Folder from Device**: tap the remote
   indicator at the left end of the status bar, tap the button in the empty
   Explorer, or use the Command Palette. It opens Android's folder picker; pick
   the folder and allow access, and the files other apps saved in it show as
@@ -73,7 +73,7 @@ VSCode is VSCode. If you have used VSCode on desktop, everything works the same 
   is the exception: its picker also offers the top of the storage and the
   Download folder. Pick a project folder there as well, because the folder you
   grant is copied into the app. A USB drive
-  can be granted whole. **syntaxa: Open Recent Folder**, in the same menu,
+  can be granted whole. **Syntaxa: Open Recent Folder**, in the same menu,
   lists the folders you have granted, with **Browse device...** at the end to
   add another.
 - A device folder is edited as a copy inside the app. The copy is read from the
@@ -188,7 +188,7 @@ VSCode is VSCode. If you have used VSCode on desktop, everything works the same 
   save in the subfolders furthest down is sent at the next opening, not at once,
   and a notice says so.
 - Device-folder copies stay inside VSCode after their folder permission is
-  removed. Use **syntaxa: Manage Device Folder Storage** to see and remove them.
+  removed. Use **Syntaxa: Manage Device Folder Storage** to see and remove them.
   Copies may contain files that never reached the device folder. Save anything
   needed elsewhere and stop terminals or other work using the copy before removal.
   Removing a copy asks for confirmation in the editor and in Android. A copy used
@@ -245,7 +245,7 @@ nothing about the folder, so it asks again the next time.
   of the workspace, so the workspace opens as it was the next time.
 - A trusted folder still runs its own configuration: the question is whether to open the folder at
   all.
-- To take a trust back, run **syntaxa: Manage Trusted Folders** from the Command Palette, check
+- To take a trust back, run **Syntaxa: Manage Trusted Folders** from the Command Palette, check
   the folders to forget and tap **Forget**. A device folder is listed by its own name while
   VSCode still has access to it, and otherwise by the name of its copy. A folder that
   is open stays open, and it asks again the next time it is opened; so do the folders inside it,
@@ -290,7 +290,7 @@ To edit settings as JSON, use the Command Palette: `Preferences: Open User Setti
 
 ### Text Size
 
-**syntaxa: UI Scale**, in the Command Palette, sets the size of the whole interface: the side bar, tabs, menus, status bar, panels and editor together. It offers 100%, 110%, 125% and 150%, but only the sizes that keep the page at least 320 CSS pixels wide, so most phones go up to 110% or 125% and tablets to 150%. The room is checked against the screen when you choose a size and when the page loads, not when the window is resized, so entering split-screen at a large size can leave the page narrower than that until you choose a smaller one. The side bar closing by itself on a small screen goes by the screen's size and does not follow this size; set `vscode.layout.autoHideSideBar` to `on` to have it close at any size. The size is kept when the window reloads and when the app restarts. A size that does not take effect on your device is put back to 100%, and the command says so when you pick it.
+**Syntaxa: UI Scale**, in the Command Palette, sets the size of the whole interface: the side bar, tabs, menus, status bar, panels and editor together. It offers 100%, 110%, 125% and 150%, but only the sizes that keep the page at least 320 CSS pixels wide, so most phones go up to 110% or 125% and tablets to 150%. The room is checked against the screen when you choose a size and when the page loads, not when the window is resized, so entering split-screen at a large size can leave the page narrower than that until you choose a smaller one. The side bar closing by itself on a small screen goes by the screen's size and does not follow this size; set `vscode.layout.autoHideSideBar` to `on` to have it close at any size. The size is kept when the window reloads and when the app restarts. A size that does not take effect on your device is put back to 100%, and the command says so when you pick it.
 
 To change the text in one place only, use the `editor.fontSize` and `terminal.integrated.fontSize` settings, which are remembered. **Increase Editor Font Size** in the Command Palette also works, but it is not bound to a key and it resets when the window reloads.
 
@@ -313,7 +313,7 @@ or put the keyboard away, and they all return along with the row.
 
 To hide the row altogether, for example while typing on a hardware keyboard, tap
 the remote indicator at the left end of the status bar and choose
-**syntaxa: Toggle Extra Key Row**, or run it from the Command Palette. The row
+**Syntaxa: Toggle Extra Key Row**, or run it from the Command Palette. The row
 stays hidden, across restarts, until you run the command again.
 
 The row also steps away by itself once you type a character on a hardware keyboard,
@@ -519,7 +519,7 @@ The Extra Key Row is especially useful in the terminal:
 
 A file open in the editor runs from the play button in the editor's title bar.
 Python files get it from the Python extension. JavaScript, TypeScript, Ruby,
-Java, C, C++ and `.sh` or `.bash` files get **syntaxa: Run File**, which saves
+Java, C, C++ and `.sh` or `.bash` files get **Syntaxa: Run File**, which saves
 the file and runs it in a terminal named *VSCode Run*; the next run replaces
 that terminal. Header files and the other shells' scripts do not get it. A
 TypeScript file runs as `node file.ts`, which only removes type annotations, so
@@ -645,7 +645,7 @@ reason a folder opened there with **File > Open Folder** and **In the app's
 storage** shows none of those files. So bring the file inside first:
 
 1. Download the `.vsix` with the phone's browser.
-2. Run **syntaxa: Open Folder from Device** and grant the folder it landed in;
+2. Run **Syntaxa: Open Folder from Device** and grant the folder it landed in;
    the file appears in the Explorer. Android does not grant the Download folder
    itself, which is where a browser usually saves, so first move the file into
    a folder of its own, such as a new one inside Download, with the phone's
@@ -1202,7 +1202,7 @@ Either way they land in the app's own storage and survive app updates.
 
 The Language Picker stops appearing once you answer it with Skip, or with Continue once the
 downloads it started have ended, but the screen it offers stays reachable, by two routes.
-From the editor, run **syntaxa: Manage Toolchains** from the Command Palette
+From the editor, run **Syntaxa: Manage Toolchains** from the Command Palette
 (**Ctrl+Shift+P**). From
 outside it, **touch and hold the VSCode icon** (on the home screen or in the app
 drawer) and choose **Manage toolchains**. Both open the same screen, and installing
@@ -1391,7 +1391,7 @@ Use **View: Toggle Zen Mode** in the Command Palette to enter or leave Zen Mode,
 ### Saving Battery
 
 - Close terminals you are not using. Each open terminal is a separate bash process.
-- An idle language server is not killed, by a timer or by hand: its extension restarts it within a second. Disabling the extension that starts it is what frees the slot; **syntaxa: Show Process Tree** marks the idle ones.
+- An idle language server is not killed, by a timer or by hand: its extension restarts it within a second. Disabling the extension that starts it is what frees the slot; **Syntaxa: Show Process Tree** marks the idle ones.
 - Avoid leaving dev servers running in the background when not in use.
 
 ### Touch Gestures
@@ -1681,7 +1681,7 @@ What the status bar shows on a cold start, before you do anything, is the app's
 own share. Nothing sheds a language server automatically: a killed one
 is restarted by its extension within a second. If you hit the limit (other apps
 compete for the same 32 slots), close unused terminals and disable the extensions
-whose language servers **syntaxa: Show Process Tree** marks idle.
+whose language servers **Syntaxa: Show Process Tree** marks idle.
 
 ### Memory Usage
 
@@ -1689,7 +1689,7 @@ How much memory VSCode uses depends mostly on what you open: each terminal and e
 
 - Close browser tabs and other apps to free RAM.
 - Limit concurrent terminals to 1-2.
-- Language servers are the biggest memory consumers. Nothing sheds them automatically, because their extensions restart them; disable the extensions you are not using. **syntaxa: Show Process Tree** marks the idle ones.
+- Language servers are the biggest memory consumers. Nothing sheds them automatically, because their extensions restart them; disable the extensions you are not using. **Syntaxa: Show Process Tree** marks the idle ones.
 
 ### os.cpus() Returns Empty
 
@@ -1721,7 +1721,7 @@ that carries a program compiled for desktop Linux may not, and when it does not,
 the way it fails is the real problem: it installs, it shows as enabled in the
 Extensions panel, and then its features are simply absent. No error, no
 notification, nothing on screen. That silence is the editor's own behaviour, not
-a fault in syntaxa: a release build writes an extension's startup failure to a
+a fault in Syntaxa: a release build writes an extension's startup failure to a
 log and deliberately raises no notification for it.
 
 Two walls stand behind this, and they are not the same wall. The first is that
@@ -1888,7 +1888,7 @@ in-app routes exist:
 
 - Push to a remote, if the project is a git repository. This is the only route
   that preserves history.
-- Or run **syntaxa: Open Folder from Device** from the Command Palette
+- Or run **Syntaxa: Open Folder from Device** from the Command Palette
   (**Ctrl+Shift+P**), choose a folder outside the app such as Documents, and copy
   your work there. A folder opened that way lives outside the app's storage, so
   Clear Data does not touch it. Device-folder sync skips directories named
@@ -1924,7 +1924,7 @@ Bring the file inside instead:
 - In the Explorer, long-press a folder or the empty area below the files and
   choose **Upload...**, then pick the file. This reaches a file that sits
   directly in Downloads.
-- Or run **syntaxa: Open Folder from Device** and allow the folder that holds
+- Or run **Syntaxa: Open Folder from Device** and allow the folder that holds
   the files, as [Opening Files and Folders](#opening-files-and-folders)
   describes. A terminal opened there copies in both directions:
   `cp name.txt ~/projects/` and `cp ~/projects/name.txt .`.
@@ -1978,7 +1978,7 @@ du -sh ~/projects/*
 du -sh ~/.vscode/extensions/*
 ```
 
-To remove an installed toolchain, run **syntaxa: Manage Toolchains** from the
+To remove an installed toolchain, run **Syntaxa: Manage Toolchains** from the
 Command Palette, or touch and hold the app icon and choose **Manage toolchains**;
 see [Installing After Setup](#installing-after-setup).
 
@@ -2019,7 +2019,7 @@ If the preview tab or the device browser opens but the page does not load:
    `0.0.0.0` is an address to bind to, not one to browse to.
 3. To reach the server from **another device** on the same network, restart it
    bound to every interface (`--host 0.0.0.0` for Vite, `-H 0.0.0.0` for
-   Next.js, `--bind 0.0.0.0` for Python) and run **syntaxa: Serve on Network**
+   Next.js, `--bind 0.0.0.0` for Python) and run **Syntaxa: Serve on Network**
    from the Command Palette for the address the other device should use.
 
 ### WebView Crash Recovery
@@ -2030,7 +2030,7 @@ Recovery is bounded, because reloading a page that is itself the cause only repe
 
 ### Sending a Bug Report
 
-If the editor freezes, reloads by itself or the app closes, run **syntaxa: Copy Bug Report** from the Command Palette once the editor is back. The report opens in a new editor tab: the device and app version, how Android recorded the app's recent exits (one it declared not responding shows as `ANR`, one closed to free memory as `LOW_MEMORY`), each time the process that draws the editor died, the newest crash logs and the last 200 lines of the server log. Nothing is sent anywhere.
+If the editor freezes, reloads by itself or the app closes, run **Syntaxa: Copy Bug Report** from the Command Palette once the editor is back. The report opens in a new editor tab: the device and app version, how Android recorded the app's recent exits (one it declared not responding shows as `ANR`, one closed to free memory as `LOW_MEMORY`), each time the process that draws the editor died, the newest crash logs and the last 200 lines of the server log. Nothing is sent anywhere.
 
 Read it before you share it. The server log can name your files and folders, and you can delete any line you want kept private. Then tap **Copy** in the notification that comes with it, or **Copy Bug Report** in the status bar, which stays there while the report is open, and paste the report into an issue at [github.com/CROGNIZANT/syntaxa/issues](https://github.com/CROGNIZANT/syntaxa/issues).
 
