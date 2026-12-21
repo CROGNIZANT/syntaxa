@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.3] - 2026-12-21
+
+### Changed
+
+- The launcher icon now uses the supplied logo exactly as given, with its black background baked in; icons inside the app remain transparent.
+
+
 ## [1.15.2] - 2026-12-21
 
 ### Changed

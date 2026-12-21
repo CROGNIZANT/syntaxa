@@ -6,7 +6,7 @@ transparent square canvas, with the Gemini watermark already removed. The
 script keeps the glyph's original blue/cyan colours and alpha, and writes:
 
   * android/app/src/main/res/mipmap-*/ic_launcher_foreground.png
-      transparent coloured glyph, inset to the adaptive-icon safe area
+      the glyph baked onto solid black, inset to the adaptive-icon safe area
   * branding/server/code-192.png, code-512.png, favicon.ico
       the same glyph on the app's dark brand ground, for the web client
   * branding/workbench/code-icon.svg, letterpress.svg
@@ -279,7 +279,8 @@ def main():
 
     for density, size in MIPMAPS.items():
         target = ROOT / "android/app/src/main/res" / f"mipmap-{density}" / "ic_launcher_foreground.png"
-        write_png(target, size, size, centred(size, glyph, ADAPTIVE_GLYPH_FRACTION))
+        write_png(target, size, size,
+                  flatten(centred(size, glyph, ADAPTIVE_GLYPH_FRACTION), BACKGROUND))
         print(f"  {target.relative_to(ROOT)}  {size}x{size}")
 
     for size in (192, 512):
