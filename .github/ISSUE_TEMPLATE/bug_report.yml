@@ -23,7 +23,7 @@ body:
     attributes:
       label: VSCode Version
       description: '"Syntaxa: About" in the Command Palette shows it, and so does Android Settings > Apps > Syntaxa.'
-      placeholder: 1.15.3
+      placeholder: 1.15.4
     validations:
       required: true
   - type: input

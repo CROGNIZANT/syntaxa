@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.4] - 2026-12-21
+
+### Changed
+
+- Replaced the animated mark on the sign-in/agent loading screen and its icon assets with the supplied Syntaxa glyph; the original animation is unchanged.
+- The OAuth callback page now names Syntaxa instead of VS Code.
+- Added build and packaged-tree verification for the sign-in artwork so an upstream logo cannot return unnoticed.
+
+
 ## [1.15.3] - 2026-12-21
 
 ### Changed

@@ -11,6 +11,8 @@ script keeps the glyph's original blue/cyan colours and alpha, and writes:
       the same glyph on the app's dark brand ground, for the web client
   * branding/workbench/code-icon.svg, letterpress.svg
       the same glyph for the titlebar and the empty-editor watermark
+  * branding/auth/code-icon.svg, icon.png, favicon.ico
+      the same transparent glyph for the animated sign-in loading screen
   * docs/logo/syntaxa.png, docs/logo/syntaxa.webp*
       the web-icon copy used by the documentation site
 
@@ -303,6 +305,23 @@ def main():
     watermark = centred(256, glyph, 0.74, alpha_scale=WORKBENCH_ALPHA)
     (ROOT / "branding/workbench/letterpress.svg").write_text(svg_with_image(256, watermark))
     print("  branding/workbench/letterpress.svg")
+
+    # The sign-in extensions show an animated mark while the agent is loading.
+    # Upstream ships its own blue logo there, and the page's CSS animation is
+    # what the reader sees, so the replacement is the same transparent glyph and
+    # the CSS is left alone: the motion stays exactly as it was.
+    auth = ROOT / "branding/auth"
+    auth.mkdir(parents=True, exist_ok=True)
+    auth_glyph = centred(256, glyph, 0.74)
+    (auth / "code-icon.svg").write_text(
+        svg_with_image(256, [row[:] for row in auth_glyph]))
+    print("  branding/auth/code-icon.svg")
+    auth_staging = auth / ".icon-256.png"
+    write_png(auth_staging, 256, 256, auth_glyph)
+    (auth / "icon.png").write_bytes(auth_staging.read_bytes())
+    write_ico(auth / "favicon.ico", auth_staging, 256)
+    auth_staging.unlink()
+    print("  branding/auth/icon.png and favicon.ico  transparent, 256x256")
 
     docs_icon = flatten(centred(512, glyph, 0.62), BACKGROUND)
     write_png(ROOT / "docs/logo/syntaxa.png", 512, 512, docs_icon)

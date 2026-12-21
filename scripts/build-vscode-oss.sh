@@ -361,7 +361,7 @@ PY
 # callback.html before this point and that patch is present in the packaged tree.
 # The constraint the measurement supports is enough, and it is the only thing
 # this comment claims: the overlay has to be the last thing to touch src/ before
-# the bundler reads it. Verify compares all seven artwork files against branding/
+# the bundler reads it. Verify compares all sixteen artwork files against branding/
 # so each build proves the outcome rather than inheriting this reasoning.
 step "Branding"
 # Skippable so the stage can be run bare when isolating a build problem, but only
@@ -452,10 +452,11 @@ PY
         echo "  resources/server/$asset"
     done
 
-    # More marks live outside resources/server, inside the workbench bundle: the
-    # titlebar app icon, the empty-editor watermark, and the chat sessions
-    # watermark. One theme-agnostic letterpress stands in for upstream's themed
-    # variants.
+    # More marks live outside resources/server: the titlebar app icon, the
+    # empty-editor watermark, the chat sessions watermark, and the animated mark
+    # on the sign-in extensions' loading screen. One theme-agnostic letterpress
+    # stands in for upstream's themed variants; the sign-in page keeps its CSS
+    # animation and only loses upstream's picture.
     if [ ! -f "$BRANDING/workbench/code-icon.svg" ] || [ ! -f "$BRANDING/workbench/letterpress.svg" ]; then
         echo "  ERROR: $BRANDING/workbench is incomplete" >&2
         echo "  code-icon.svg is the titlebar mark and letterpress.svg the empty-editor" >&2
@@ -463,6 +464,15 @@ PY
         echo "  cannot travel in this APK. Both files are required." >&2
         exit 1
     fi
+    for asset in code-icon.svg icon.png favicon.ico; do
+        if [ ! -f "$BRANDING/auth/$asset" ]; then
+            echo "  ERROR: $BRANDING/auth/$asset is missing" >&2
+            echo "  The sign-in extensions animate upstream's VSCode logo on their" >&2
+            echo "  loading screen. The page's CSS is kept as it is; only the artwork" >&2
+            echo "  changes, so the animation stays the same." >&2
+            exit 1
+        fi
+    done
     # Each destination is checked before it is written, which the source side has
     # had since the resources/server loop and this side never did. `cp` creates a
     # file whether or not one was there, so an upstream rename left upstream's own
@@ -493,6 +503,15 @@ PY
     for variant in dark light; do
         brand_over workbench/letterpress.svg \
             "src/vs/sessions/contrib/chat/browser/media/letterpress-sessions-$variant.svg"
+    done
+    # The authentication extensions render their own branded loading page while
+    # the agent is starting. Its CSS animation is deliberately untouched; the
+    # mark inside it is upstream's VSCode logo unless these are replaced.
+    brand_over auth/code-icon.svg \
+        extensions/github-authentication/media/code-icon.svg
+    for extension in github-authentication microsoft-authentication; do
+        brand_over auth/icon.png "extensions/$extension/media/icon.png"
+        brand_over auth/favicon.ico "extensions/$extension/media/favicon.ico"
     done
 
 elif [ -n "${ALLOW_UNADAPTED:-}" ]; then
@@ -1198,7 +1217,8 @@ PY
     # looking at the editor.
     #
     # Byte-identical is the right bar here too: these are copied, not processed.
-    # Measured on a packaged tree, all seven match branding/workbench exactly.
+    # The same comparison covers the sign-in artwork in verify-server-tree.py;
+    # measured on a packaged tree, all sixteen match branding exactly.
     for asset in \
         out/vs/workbench/browser/media/code-icon.svg \
         out/vs/workbench/browser/parts/editor/media/letterpress-dark.svg \

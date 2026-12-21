@@ -265,8 +265,8 @@ android {
         applicationId = "com.vscode"
         minSdk = 29
         targetSdk = 36
-        versionCode = 29            // moves every release; read build.gradle.kts, never this block
-        versionName = "1.15.3"     // both are persisted by markSetupComplete() and either one
+        versionCode = 30            // moves every release; read build.gradle.kts, never this block
+        versionName = "1.15.4"     // both are persisted by markSetupComplete() and either one
                                    // changing re-runs the whole of first-run extraction
 
         ndk {

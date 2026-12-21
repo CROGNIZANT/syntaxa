@@ -238,6 +238,14 @@ BRANDED_ARTWORK = {
     "out/vs/workbench/browser/parts/editor/media/letterpress-light.svg": "workbench/letterpress.svg",
     "out/vs/sessions/contrib/chat/browser/media/letterpress-sessions-dark.svg": "workbench/letterpress.svg",
     "out/vs/sessions/contrib/chat/browser/media/letterpress-sessions-light.svg": "workbench/letterpress.svg",
+    # The sign-in extensions animate a mark while the agent is loading. Upstream
+    # ships its VSCode logo there; the page's CSS stays as it is and only the
+    # picture is replaced, so the old animation is preserved with our glyph.
+    "extensions/github-authentication/media/code-icon.svg": "auth/code-icon.svg",
+    "extensions/github-authentication/media/icon.png": "auth/icon.png",
+    "extensions/github-authentication/media/favicon.ico": "auth/favicon.ico",
+    "extensions/microsoft-authentication/media/icon.png": "auth/icon.png",
+    "extensions/microsoft-authentication/media/favicon.ico": "auth/favicon.ico",
 }
 
 
