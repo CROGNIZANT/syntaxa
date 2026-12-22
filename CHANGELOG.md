@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The "Starting server…" loading card now shows the Syntaxa glyph tinted to the active theme instead of the hardcoded VS Code ribbon; the mark is generated from the shared glyph asset so it cannot drift again.
 - The launcher/profile glyph is smaller again inside the adaptive icon.
+- Fixed a syntax error in the generated chat working-logo patch that prevented `workbench.js` from loading ("The editor failed to load"); the patch now checks its own generated delimiters before the build can finish.
 
 
 ## [1.15.5] - 2026-12-22

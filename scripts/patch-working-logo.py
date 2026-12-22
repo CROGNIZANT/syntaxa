@@ -84,7 +84,7 @@ def main():
             '_.SVG("mask",{id:this.logoMaskId+"-draw",x:"6",y:"6",width:"84",height:"84",'
             'maskUnits:"userSpaceOnUse","mask-type":"alpha"},'
             '_.SVG("image",{href:Zmn,x:"6",y:"6",width:"84",height:"84"}))),'
-            'i=_.SVG("g",{"clip-path":"url(#"+' + draw_id + '+)"},'
+            'i=_.SVG("g",{"clip-path":"url(#"+' + draw_id + '+")"},'
             '_.SVG("rect",{x:"6",y:"6",width:"84",height:"84",fill:"currentColor",'
             'mask:"url(#"+this.logoMaskId+"-draw)"}));'
             'E(this.domNode,_("span.chat-working-logo-draw-container")).appendChild('
@@ -116,6 +116,34 @@ def main():
         sys.exit("upstream VSCode ribbon path still present after replacement")
     if "syntaxa-working-logo-" not in text:
         sys.exit("Syntaxa working-logo marker missing after replacement")
+
+    # A single mistyped quote in the generated SVG builder is enough to make
+    # workbench.js fail to parse, which leaves the workbench startup fallback
+    # ("The editor failed to load") on screen instead of the editor. Check the
+    # delimiters of the class we touched before letting the build continue.
+    start = text.find("var Kro=class extends x")
+    end = text.find(",O4e=class extends Kro", start)
+    if start < 0 or end < 0:
+        sys.exit("could not locate ChatWorkingProgressLogo class after replacement")
+    stack, quote, escaped = [], None, False
+    for ch in text[start:end]:
+        if quote:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == quote:
+                quote = None
+            continue
+        if ch in "\"'`":
+            quote = ch
+        elif ch in "([{":
+            stack.append(ch)
+        elif ch in ")]}":
+            if not stack or "([{".index(stack.pop()) != ")]}".index(ch):
+                sys.exit("unbalanced delimiters in patched ChatWorkingProgressLogo class")
+    if stack or quote:
+        sys.exit("unclosed delimiter in patched ChatWorkingProgressLogo class")
 
     js_path.write_text(text, encoding="utf-8")
     print(f"  replaced ChatWorkingProgressLogo artwork in {js_path}")
