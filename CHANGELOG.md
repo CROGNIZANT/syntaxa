@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.6] - 2026-12-22
+
+### Changed
+
+- The "Starting server…" loading card now shows the Syntaxa glyph tinted to the active theme instead of the hardcoded VS Code ribbon; the mark is generated from the shared glyph asset so it cannot drift again.
+- The launcher/profile glyph is smaller again inside the adaptive icon.
+
+
 ## [1.15.5] - 2026-12-22
 
 ### Changed

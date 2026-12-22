@@ -15,6 +15,8 @@ script keeps the glyph's original blue/cyan colours and alpha, and writes:
       the same transparent glyph for the animated sign-in loading screen
   * branding/auth/working-logo.png
       the monochrome transparent glyph the chat "while working" logo uses
+  * android/app/src/main/kotlin/com/vscode/MainActivityHelpers.kt
+      SYNTAXA_MARK_DATA, the same glyph as a CSS mask for the native loading page
   * docs/logo/syntaxa.png, docs/logo/syntaxa.webp*
       the web-icon copy used by the documentation site
 
@@ -39,7 +41,7 @@ SOURCE = ROOT / "branding/logo/syntaxa-source.png"
 # Android adaptive icons: the foreground is a 108dp canvas and the visible
 # circle is 66dp. Keep the mark inside that circle, with breathing room around
 # it so the glyph does not crowd the launcher's mask.
-ADAPTIVE_GLYPH_FRACTION = 0.48
+ADAPTIVE_GLYPH_FRACTION = 0.38
 
 # The launcher/profile icon and the standalone web icons use a solid black
 # ground behind the glyph.
@@ -331,6 +333,24 @@ def main():
     working = centred(256, glyph, 0.74, colour=(255, 255, 255))
     write_png(auth / "working-logo.png", 256, 256, working)
     print("  branding/auth/working-logo.png  white-on-transparent mask, 256x256")
+
+    # The native "Starting server..." page paints the mark with the theme's
+    # heading colour through a CSS mask, so its mask image is that same glyph.
+    # Keeping the constant generated from the PNG stops upstream's ribbon from
+    # coming back through a manual copy-paste.
+    helpers = ROOT / "android/app/src/main/kotlin/com/vscode/MainActivityHelpers.kt"
+    text = helpers.read_text(encoding="utf-8")
+    encoded = base64.b64encode((auth / "working-logo.png").read_bytes()).decode("ascii")
+    lines = text.splitlines(keepends=True)
+    start = next((i for i, l in enumerate(lines) if l.startswith("private const val SYNTAXA_MARK_DATA =")), None)
+    if start is None:
+        sys.exit(f"SYNTAXA_MARK_DATA not found in {helpers}")
+    end = start + 1
+    while end < len(lines) and lines[end].lstrip().startswith('"'):
+        end += 1
+    lines[start:end] = [f'private const val SYNTAXA_MARK_DATA =\n    "{encoded}"\n']
+    helpers.write_text("".join(lines), encoding="utf-8")
+    print("  MainActivityHelpers.kt SYNTAXA_MARK_DATA  theme-mask glyph, generated")
 
     docs_icon = flatten(centred(512, glyph, 0.62), BACKGROUND)
     write_png(ROOT / "docs/logo/syntaxa.png", 512, 512, docs_icon)

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.io.File
+import java.util.Base64
 
 /**
  * The first screen of every cold start, and the one that was blank.
@@ -95,6 +96,28 @@ class LoadingPlaceholderTest {
             "the loading page no longer sets the background it exists to show"
         }
         assertFalse(dataUrlSafe(page).contains("#")) { "the loading page reaches loadData with a '#' in it" }
+    }
+
+    @Test
+    fun `the loading mark is the Syntaxa glyph, tinted by the theme`() {
+        // The native "Starting server..." card is the first thing every cold
+        // start shows. Its mark used to be a hardcoded PNG of the VS Code ribbon
+        // that survived several branding passes; compare it against the source
+        // of truth instead of trusting a constant name.
+        val glyph = Base64.getEncoder().encodeToString(
+            File("../../branding/auth/working-logo.png").readBytes()
+        )
+        val page = loadingPageHtml(0xFF1E1E1E.toInt(), "Starting server...")
+        assertTrue(page.contains("data:image/png;base64,$glyph")) {
+            "the loading page no longer masks with the Syntaxa glyph"
+        }
+        assertTrue(page.contains("-webkit-mask:url(") && page.contains("mask:url(")) {
+            "the loading mark is not painted through a theme-colour CSS mask"
+        }
+        val light = loadingPageHtml(0xFFFFFFFF.toInt(), "Starting server...")
+        assertTrue(page.contains("background:#eee;") && light.contains("background:#333;")) {
+            "the loading mark does not follow the theme's heading colour"
+        }
     }
 
     /**
