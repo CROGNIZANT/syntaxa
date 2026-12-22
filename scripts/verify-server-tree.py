@@ -338,6 +338,37 @@ def check_branded_artwork(tree):
           "chat working logo uses the Syntaxa glyph",
           "workbench.js still draws the VSCode ribbon while Copilot or an agent is working.")
 
+    # A syntax error anywhere in workbench.js leaves the workbench startup
+    # fallback ("The editor failed to load") on screen instead of the editor.
+    # Check the delimiters of the class the patch rewrites, ignoring strings.
+    start = js_text.find("var Kro=class extends x")
+    end = js_text.find(",O4e=class extends Kro", start)
+    stack, quote, escaped, mismatch = [], None, False, False
+    if start >= 0 and end > start:
+        for ch in js_text[start:end]:
+            if quote:
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == quote:
+                    quote = None
+                continue
+            if ch in "\"'`":
+                quote = ch
+            elif ch in "([{":
+                stack.append(ch)
+            elif ch in ")]}":
+                if not stack or "([{".index(stack.pop()) != ")]}".index(ch):
+                    mismatch = True
+                    break
+        balanced = not mismatch and not stack and quote is None
+    else:
+        balanced = False
+    check(balanced, "patched chat working-logo class has balanced delimiters",
+          "workbench.js is syntactically broken; the workbench will show " +
+          "'The editor failed to load' instead of starting.")
+
 
 # Resolved from this script's own location, like the branding directory above.
 # The build container mounts scripts/ and not android/, so there it is absent.
