@@ -13,6 +13,8 @@ script keeps the glyph's original blue/cyan colours and alpha, and writes:
       the same glyph for the titlebar and the empty-editor watermark
   * branding/auth/code-icon.svg, icon.png, favicon.ico
       the same transparent glyph for the animated sign-in loading screen
+  * branding/auth/working-logo.png
+      the monochrome transparent glyph the chat "while working" logo uses
   * docs/logo/syntaxa.png, docs/logo/syntaxa.webp*
       the web-icon copy used by the documentation site
 
@@ -35,8 +37,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "branding/logo/syntaxa-source.png"
 
 # Android adaptive icons: the foreground is a 108dp canvas and the visible
-# circle is 66dp. Keep the mark inside that circle.
-ADAPTIVE_GLYPH_FRACTION = 0.58
+# circle is 66dp. Keep the mark inside that circle, with breathing room around
+# it so the glyph does not crowd the launcher's mask.
+ADAPTIVE_GLYPH_FRACTION = 0.48
 
 # The launcher/profile icon and the standalone web icons use a solid black
 # ground behind the glyph.
@@ -322,6 +325,12 @@ def main():
     write_ico(auth / "favicon.ico", auth_staging, 256)
     auth_staging.unlink()
     print("  branding/auth/icon.png and favicon.ico  transparent, 256x256")
+
+    # The chat "while working" indicator draws a theme-coloured SVG mask of a
+    # logo, so the source for that mask is the plain white glyph on transparency.
+    working = centred(256, glyph, 0.74, colour=(255, 255, 255))
+    write_png(auth / "working-logo.png", 256, 256, working)
+    print("  branding/auth/working-logo.png  white-on-transparent mask, 256x256")
 
     docs_icon = flatten(centred(512, glyph, 0.62), BACKGROUND)
     write_png(ROOT / "docs/logo/syntaxa.png", 512, 512, docs_icon)

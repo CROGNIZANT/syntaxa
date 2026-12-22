@@ -513,6 +513,17 @@ PY
         brand_over auth/icon.png "extensions/$extension/media/icon.png"
         brand_over auth/favicon.ico "extensions/$extension/media/favicon.ico"
     done
+    # Unlike github-authentication, Microsoft's sign-in completion page embeds
+    # the VSCode ribbon as a base64 PNG inside auth.css and still prints
+    # "Visual Studio Code" in index.html. Replace both with our glyph and name.
+    if [ ! -f "$BRANDING/auth/working-logo.png" ]; then
+        echo "  ERROR: $BRANDING/auth/working-logo.png is missing" >&2
+        exit 1
+    fi
+    python3 "$SCRIPT_DIR/patch-auth-branding.py" \
+        "$SRC/extensions/microsoft-authentication/media/auth.css" \
+        "$SRC/extensions/microsoft-authentication/media/index.html" \
+        "$BRANDING/auth/working-logo.png"
 
 elif [ -n "${ALLOW_UNADAPTED:-}" ]; then
     echo "  no branding at $BRANDING, building unbranded (ALLOW_UNADAPTED set)"
@@ -1088,6 +1099,15 @@ cat >> "$WORKBENCH_CSS" << 'CSSEOF'
 CSSEOF
 grep -q "Syntaxa: Mobile-friendly" "$WORKBENCH_CSS" || { echo "  ERROR: append did not land" >&2; exit 1; }
 echo "  appended mobile menu overrides to workbench.css"
+
+step "Working logo"
+# While Copilot or an agent is working, ChatWorkingProgressLogo in workbench.js
+# draws the VSCode ribbon in a theme colour with a looping reveal animation.
+# Swap only the artwork and mask shape for the Syntaxa glyph, keeping the theme
+# colour, 2667 ms cadence, visibility gating and reduced-motion support.
+python3 "$SCRIPT_DIR/patch-working-logo.py" \
+    "$OUT/out/vs/code/browser/workbench/workbench.js" \
+    "$BRANDING/auth/working-logo.png"
 
 step "Debug adapter"
 # js-debug spawns two helpers that carry the debugger connection, and both get an

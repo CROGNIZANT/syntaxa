@@ -301,6 +301,43 @@ def check_branded_artwork(tree):
     elif not mismatched:
         print(f"  ok      {len(BRANDED_ARTWORK)} branded files match branding/")
 
+    # Two marks are embedded inside generated/minified files rather than copied
+    # verbatim: the base64 logo in Microsoft's sign-in CSS, and the SVG artwork
+    # of the chat "while working" logo in workbench.js. Both must be ours.
+    working = branding / "auth/working-logo.png"
+    if not working.is_file():
+        check(False, "branding/auth/working-logo.png exists",
+              "the embedded sign-in and chat working logos cannot be verified")
+        return
+    import base64
+    uri = "data:image/png;base64," + base64.b64encode(working.read_bytes()).decode("ascii")
+
+    ms_css = tree / "extensions/microsoft-authentication/media/auth.css"
+    try:
+        css_text = ms_css.read_text(encoding="utf-8") if ms_css.is_file() else ""
+    except OSError:
+        css_text = ""
+    check(uri in css_text, "Microsoft sign-in page carries the Syntaxa glyph",
+          "auth.css still embeds the VSCode ribbon, or was built before branding changed.")
+
+    ms_html = tree / "extensions/microsoft-authentication/media/index.html"
+    try:
+        html_text = ms_html.read_text(encoding="utf-8") if ms_html.is_file() else ""
+    except OSError:
+        html_text = ""
+    check("Syntaxa" in html_text and "Visual Studio Code" not in html_text,
+          "Microsoft sign-in completion page names Syntaxa",
+          "index.html still names Visual Studio Code, or was built before branding changed.")
+
+    workbench_js = tree / "out/vs/code/browser/workbench/workbench.js"
+    try:
+        js_text = workbench_js.read_text(encoding="utf-8") if workbench_js.is_file() else ""
+    except OSError:
+        js_text = ""
+    check(uri in js_text and "M87.0275" not in js_text and "69.7198" not in js_text,
+          "chat working logo uses the Syntaxa glyph",
+          "workbench.js still draws the VSCode ribbon while Copilot or an agent is working.")
+
 
 # Resolved from this script's own location, like the branding directory above.
 # The build container mounts scripts/ and not android/, so there it is absent.

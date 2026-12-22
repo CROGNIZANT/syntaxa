@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.5] - 2026-12-22
+
+### Changed
+
+- The launcher/profile glyph is slightly smaller inside the adaptive icon for more breathing room around the mask.
+- The animated "while working" Copilot/agent logo now uses the Syntaxa glyph with the original theme-aware draw animation, instead of the VS Code ribbon.
+- The Microsoft sign-in completion page now uses the Syntaxa glyph and name instead of the embedded VS Code logo and brand link.
+- Added build and packaged-tree checks for both embedded logos.
+
+
 ## [1.15.4] - 2026-12-21
 
 ### Changed
