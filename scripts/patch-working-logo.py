@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Replace the chat "while working" VSCode ribbon with the Syntaxa glyph.
+"""Replace the chat "while working" VSCode ribbon with a static Syntaxa glyph.
 
 Upstream's ChatWorkingProgressLogo in workbench.js embeds three SVG paths
-(`Zmn`, the VSCode ribbon) that are filled with a theme-dependent colour and
-revealed by a looping draw animation while Copilot or an agent is working. That
-is the animated logo shown on the theme-aware loading screen and in chat.
+(`Zmn`, the VSCode ribbon) filled with a theme-dependent colour and revealed by
+a looping draw animation while Copilot or an agent is working.
 
-The replacement keeps the same element, theme colour, 2667 ms cadence, reduced
-motion support and visibility gating, and only swaps the artwork and the shape
-of its reveal: an SVG mask built from branding/auth/working-logo.png (the plain
-white glyph on transparency) painted with `currentColor`, swept in from the left
-by a clip rect. Because the mask drives a `currentColor` fill, the glyph still
-follows the theme exactly as upstream's paths did.
+The replacement keeps the element and its theme colour, but shows a plain static
+Syntaxa glyph with no animation at all: an SVG mask built from
+branding/auth/working-logo.png (white glyph on transparency) painted with
+`currentColor`, so it follows the active theme. Forced to animation "off" so no
+draw loop or clip sweep ever runs.
 
     python3 scripts/patch-working-logo.py <workbench.js> <working-logo.png>
 """
@@ -66,33 +64,19 @@ def main():
     )
     text = replace_once(text, old_face, new_face, "chat-working-logo-face builder")
 
-    # 3. The animated draw artwork: same cadence, a left-to-right clip sweep
-    #    over the same masked glyph instead of the ribbon's three band paths.
+    # 3. No animation: force "off" so the draw container is never created, and
+    #    neutralise the draw artwork and frame renderer.
+    text = replace_once(
+        text,
+        'setAnimation(e){let t=e==="drawMonochromeNoIcon",i=opi(e);',
+        'setAnimation(e){e="off";let t=!1,i=!1;',
+        "setAnimation()",
+    )
     start = text.find('ensureDrawArtwork(){')
     end = text.find('restartDrawAnimation(){', start)
     if start < 0 or end < 0:
         sys.exit("could not locate ensureDrawArtwork() in workbench.js")
-    draw_id = '"syntaxa-working-logo-draw-"+this.logoMaskId'
-    text = (
-        text[:start]
-        + (
-            'ensureDrawArtwork(){if(this.drawClipRect)return;'
-            'this.animationFrame=this._register(new re);'
-            'let t=_.SVG("defs",'
-            '_.SVG("clipPath",{id:' + draw_id + ',clipPathUnits:"userSpaceOnUse"},'
-            'this.drawClipRect=_.SVG("rect",{x:"6",y:"6",width:"0",height:"84"})),'
-            '_.SVG("mask",{id:this.logoMaskId+"-draw",x:"6",y:"6",width:"84",height:"84",'
-            'maskUnits:"userSpaceOnUse","mask-type":"alpha"},'
-            '_.SVG("image",{href:Zmn,x:"6",y:"6",width:"84",height:"84"}))),'
-            'i=_.SVG("g",{"clip-path":"url(#"+' + draw_id + '+")"},'
-            '_.SVG("rect",{x:"6",y:"6",width:"84",height:"84",fill:"currentColor",'
-            'mask:"url(#"+this.logoMaskId+"-draw)"}));'
-            'E(this.domNode,_("span.chat-working-logo-draw-container")).appendChild('
-            '_.SVG("svg",{viewBox:"6 6 84 84",width:"100%",height:"100%",focusable:"false"},t,i)),'
-            'this.renderDrawFrame(.5)}'
-        )
-        + text[end:]
-    )
+    text = text[:start] + 'ensureDrawArtwork(){}' + text[end:]
 
     old_frame = (
         'renderDrawFrame(e){if(!this.drawPaths)return;'
@@ -102,14 +86,7 @@ def main():
         'this.drawPathData?.get(i)!==n&&(this.drawPaths.get(i)?.setAttribute("d",n),'
         'this.drawPathData?.set(i,n))}}'
     )
-    new_frame = (
-        'renderDrawFrame(e){if(!this.drawClipRect)return;'
-        'let t=e>=.5;'
-        'if(this.domNode.classList.toggle("chat-working-logo-draw-assembled",t),!t){'
-        'let n=Math.max(.04,Math.min(1,e/.5));'
-        'this.drawClipRect.setAttribute("width",(84*n).toFixed(2))}}'
-    )
-    text = replace_once(text, old_frame, new_frame, "renderDrawFrame()")
+    text = replace_once(text, old_frame, 'renderDrawFrame(e){}', "renderDrawFrame()")
 
     # Neither the ribbon path nor the old band geometry may remain user-visible.
     if "M87.0275" in text or "69.7198" in text:
@@ -146,7 +123,7 @@ def main():
         sys.exit("unclosed delimiter in patched ChatWorkingProgressLogo class")
 
     js_path.write_text(text, encoding="utf-8")
-    print(f"  replaced ChatWorkingProgressLogo artwork in {js_path}")
+    print(f"  replaced ChatWorkingProgressLogo with static Syntaxa glyph in {js_path}")
     print(f"  glyph mask: {data_uri[:48]}... ({len(data_uri)} chars)")
 
 

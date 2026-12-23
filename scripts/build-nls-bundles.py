@@ -30,6 +30,7 @@ did before this script existed.
 from __future__ import annotations
 
 import http.client
+import importlib.util
 import json
 import re
 import sys
@@ -37,6 +38,13 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location(
+    "patch_brand_strings", Path(__file__).with_name("patch-brand-strings.py")
+)
+_patch_brand_strings = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_patch_brand_strings)
+scrub_display = _patch_brand_strings.scrub
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS = REPO_ROOT / "android/app/src/main/assets"
@@ -76,12 +84,9 @@ SOURCE = "https://raw.githubusercontent.com/microsoft/vscode-loc/{commit}/i18n/v
 MIN_COVERAGE = 0.45
 
 # What the branding patches renamed in English, kept renamed in translation.
-# `patches/0011` rewrites a handful of `localize()` calls so the interface says
-# VSCode where Code - OSS says Visual Studio Code; a translated bundle would
-# put the trademark back, in the exact strings that were changed to remove it.
-# Only those positions are touched: the other 140-odd mentions in the English
-# array are upstream's own and already ship as they are.
-BRANDED = "VSCode"
+# A translated bundle would otherwise put Microsoft's product name back into
+# the interface, in the exact strings this build renamed to Syntaxa.
+BRANDED = "Syntaxa"
 
 # Matched with the spaces loose and the last word optional, because neither is
 # reliable. vscode-loc writes the product name with U+00A0 between the words in
@@ -159,6 +164,7 @@ def build(commit: str, locale: str, messages: list[str], keys: list[tuple[str, l
                     value = TRADEMARK.sub(BRANDED, value)
                 out.append(value)
                 translated += 1
+            out[-1] = scrub_display(out[-1])
             index += 1
     return out, translated / len(messages)
 

@@ -1109,6 +1109,13 @@ python3 "$SCRIPT_DIR/patch-working-logo.py" \
     "$OUT/out/vs/code/browser/workbench/workbench.js" \
     "$BRANDING/auth/working-logo.png"
 
+step "Display strings"
+# Theme labels, settings descriptions, extension listings and the About dialog
+# still name Microsoft's product, even though the logos and product name were
+# branded. Rewrite display strings across the assembled NLS/theme metadata,
+# leaving URLs, keys, theme IDs and code identifiers untouched.
+python3 "$SCRIPT_DIR/patch-brand-strings.py" "$OUT"
+
 step "Debug adapter"
 # js-debug spawns two helpers that carry the debugger connection, and both get an
 # environment of three variables rather than the parent's. That is enough

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.7] - 2026-12-23
+
+### Changed
+
+- The Copilot/agent "while working" logo is now a static, theme-coloured Syntaxa glyph with no animation.
+- Removed Microsoft's product name from user-visible strings across theme labels, settings descriptions, extension listings, NLS bundles and translations; the theme picker now says Syntaxa instead of Visual Studio / VS Code.
+- The Microsoft sign-in completion page embedded in the extension bundle also names Syntaxa.
+
+
 ## [1.15.6] - 2026-12-22
 
 ### Changed

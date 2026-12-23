@@ -2358,9 +2358,10 @@ class BuildAndDeviceScriptsTest(unittest.TestCase):
         script = repo / "scripts/build-nls-bundles.py"
         script.parent.mkdir(parents=True)
         shutil.copyfile(SOURCE / "scripts/build-nls-bundles.py", script)
+        shutil.copyfile(SOURCE / "scripts/patch-brand-strings.py", script.parent / "patch-brand-strings.py")
         write(repo / "VSCODE_LOC_COMMIT", "0123456789abcdef\n")
         out = repo / "android/app/src/main/assets/vscode-reh/out"
-        write(out / "nls.messages.json", json.dumps(["Welcome to VSCode", "Open"]))
+        write(out / "nls.messages.json", json.dumps(["Welcome to Syntaxa", "Open"]))
         write(out / "nls.keys.json", json.dumps([["vs/fixture", ["welcome", "open"]]]))
         payload = json.dumps({"contents": {"vs/fixture": {"welcome": welcome, "open": "Offen"}}}).encode()
         stdout = io.StringIO()
@@ -2378,7 +2379,7 @@ class BuildAndDeviceScriptsTest(unittest.TestCase):
     def test_translated_bundles_keep_the_product_name_in_every_branded_string(self):
         exited, _, dest = self.nls_run("matched", "Willkommen bei Visual Studio Code")
         self.assertIsNone(exited)
-        self.assertEqual("Willkommen bei VSCode", json.loads((dest / "de.json").read_text())[0])
+        self.assertEqual("Willkommen bei Syntaxa", json.loads((dest / "de.json").read_text())[0])
         # A translation spelling the name in a form the pattern does not know, or
         # dropping it, leaves a branded string without the brand: the build stops
         # and writes nothing rather than shipping it.
