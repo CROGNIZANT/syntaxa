@@ -2380,13 +2380,13 @@ class BuildAndDeviceScriptsTest(unittest.TestCase):
         exited, _, dest = self.nls_run("matched", "Willkommen bei Visual Studio Code")
         self.assertIsNone(exited)
         self.assertEqual("Willkommen bei Syntaxa", json.loads((dest / "de.json").read_text())[0])
-        # A translation spelling the name in a form the pattern does not know, or
-        # dropping it, leaves a branded string without the brand: the build stops
-        # and writes nothing rather than shipping it.
+        # A translation that omits the product name is not an error: it carries
+        # no Microsoft trademark, and every other string it does name is
+        # scrubbed by patch-brand-strings.scrub().
         exited, _, dest = self.nls_run("dropped", "Program Wizualne Studio, zapraszamy!")
-        self.assertIsInstance(exited, str)
-        self.assertIn("index 0", exited)
-        self.assertFalse(dest.exists())
+        self.assertIsNone(exited, exited)
+        self.assertEqual("Program Wizualne Studio, zapraszamy!",
+                         json.loads((dest / "de.json").read_text())[0])
 
     # -- verify-nls-parity.py --------------------------------------------
 
