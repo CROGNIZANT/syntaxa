@@ -74,7 +74,7 @@ index 168a3d01..5a5b0d6b 100644
  	{
  		id: 'SetupWeb',
 -		title: localize('gettingStarted.setupWeb.title', "Get Started with VS Code for the Web"),
-+		title: localize('gettingStarted.setupWeb.title', "Get Started with VS Code"),
++		title: localize('gettingStarted.setupWeb.title', "Get Started with Syntaxa"),
  		description: localize('gettingStarted.setupWeb.description', "Customize your editor, learn the basics, and start coding"),
  		isFeatured: true,
  		icon: setupIcon,
